@@ -610,7 +610,7 @@ $('#sBtn').addEventListener('click',()=>{$('#loja').scrollIntoView();setTimeout(
 const N=94,cv=$('#frames'),g=cv.getContext('2d'),sec=$('#hero');
 const src=i=>'frames/'+String(i+1).padStart(3,'0')+'.webp';
 const imgs=new Array(N);let cur=-1,want=0,W=0,H=0;
-const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);cur=-1;paint()};
+const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';cur=-1;paint()};
 const nearest=i=>{for(let k=0;k<N;k++){if(imgs[i-k]&&imgs[i-k].ok)return imgs[i-k];if(imgs[i+k]&&imgs[i+k].ok)return imgs[i+k]}return null};
 function paint(){const im=nearest(want);if(!im||cur===want&&im.idx===want)return;cur=want;
  const iw=im.naturalWidth,ih=im.naturalHeight;
