@@ -39,7 +39,7 @@ button,input,select{font:inherit;color:inherit}
 @keyframes tk{to{transform:translateX(-50%)}}
 
 /* header */
-header{position:fixed;left:0;right:0;top:36px;z-index:40;transition:top .3s,background .3s,backdrop-filter .3s,box-shadow .3s}
+header{position:fixed;left:0;right:0;top:0;z-index:40;transition:top .3s,background .3s,backdrop-filter .3s,box-shadow .3s}
 header.sh{top:0;background:rgba(7,7,8,.82);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
 .hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
 .logo{display:flex;align-items:center;gap:12px;justify-self:start}
@@ -356,7 +356,6 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px);color:#
 </head>
 <body>
 
-<div class="ann" aria-label="Avisos"><div id="ann"></div></div>
 
 <header id="hdr">
  <div class="wrap hd">
@@ -652,7 +651,7 @@ const count=c=>P.filter(p=>p.c===c).length;
 
 /* faixas corridas */
 const annT=['Black Friday: até 60% off','Parcele em até 6x','Sócio tem até 10% de desconto','Malha 100% algodão','Atendimento no WhatsApp'].map(t=>`<span>${t}</span><i>✦</i>`).join('');
-$('#ann').innerHTML=annT+annT;
+
 const bandT=['Tradição se conquista','<b>Falange 1990</b>','O mundo conquistado','<b>Black Friday</b>'].map(t=>`<span>${t}</span><span>✦</span>`).join('');
 $('#band').innerHTML=bandT+bandT+bandT;
 
