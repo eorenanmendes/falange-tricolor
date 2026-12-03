@@ -66,29 +66,32 @@ header.sh{top:0;background:rgba(7,7,8,.82);backdrop-filter:blur(14px) saturate(1
 .mq.b{bottom:4%;color:rgba(0,0,0,.16)}
 .mq span{margin-right:.5em}.mq i{font-style:normal;color:var(--gold);-webkit-text-stroke:0;margin-right:.5em;opacity:.7}
 /* boneco solto no centro, recortado do vídeo em croma */
-.pin{--MH:min(76svh,760px)}
+.pin{--MH:min(70svh,700px)}
 .masc3{position:absolute;left:50%;bottom:0;height:var(--MH);aspect-ratio:583/780;translate:-50% 0;transform-origin:50% 100%;will-change:transform}
 .masc3::before{content:"";position:absolute;left:-30%;right:-30%;top:5%;bottom:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,199,44,.12) 45%,transparent 72%);pointer-events:none}
 .masc3::after{content:"";position:absolute;left:8%;right:8%;bottom:-2%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,0,0,.6),transparent);pointer-events:none}
 #frames{position:absolute;inset:0;width:100%;height:100%;z-index:1;filter:drop-shadow(0 18px 30px rgba(40,0,0,.45))}
-/* fotos dos títulos, coluna da direita */
-.cards{position:absolute;right:clamp(16px,4vw,64px);top:53%;translate:0 -50%;width:min(320px,21vw);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+/* fotos dos títulos: fileira em cima, o boneco anda na frente */
+.cards{position:absolute;left:50%;top:15%;translate:-50% 0;width:min(860px,64vw);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);z-index:0}
 .card2{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);opacity:0;will-change:transform,opacity;padding:0;cursor:pointer}
 .card2 img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
 .card2:hover img{transform:scale(1.07)}
 .card2.act{border-color:var(--gold);box-shadow:0 22px 50px rgba(30,0,0,.45)}
-/* textos por etapa, coluna da esquerda */
-.cap{position:absolute;left:clamp(16px,4vw,64px);top:53%;translate:0 -50%;width:min(400px,25vw);opacity:0;pointer-events:none;will-change:opacity,transform}
+.masc3{z-index:2}
+/* textos por etapa: embaixo, alternando esquerda e direita */
+.cap{position:absolute;z-index:3;left:clamp(16px,4vw,64px);bottom:clamp(56px,10vh,110px);width:min(440px,30vw);opacity:0;pointer-events:none;will-change:opacity,transform}
 .cap.on{pointer-events:auto}
+.cap.r{left:auto;right:clamp(16px,4vw,64px);text-align:right}.cap.r .k,.cap.r .yrs{justify-content:flex-end}
 .cap .k{font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px;margin:0 0 8px}
 .cap .k::before{content:"";width:30px;height:2px;background:currentColor}
-.cap h1,.cap h2{margin:0;font:400 clamp(40px,4.4vw,78px)/.9 Anton,Impact,sans-serif;text-transform:uppercase}
+.cap h1,.cap h2{margin:0;font:400 clamp(40px,4.6vw,80px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;text-shadow:0 6px 24px rgba(40,0,0,.35)}
 .cap h1 .o{display:block;color:transparent;-webkit-text-stroke:2px #fff}
 .cap h2 em{font-style:normal;color:var(--gold)}
 .cap p{margin:12px 0 0;font:600 17px/1.4 'Barlow Condensed',sans-serif;letter-spacing:.06em;color:#ffd8d1}
 .cap .yrs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .cap .yrs span{padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2);font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:.08em}
 .cap .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.cap.r .cta{justify-content:flex-end}
 .cap .b-gold{background:var(--gold);color:#3a0000}.cap .b-gold:hover{background:#ffd75c}
 /* barra e pontos */
 .hud{position:absolute;left:clamp(16px,4vw,64px);right:clamp(16px,4vw,64px);bottom:20px;display:flex;align-items:center;gap:14px}
@@ -101,16 +104,22 @@ header.sh{top:0;background:rgba(7,7,8,.82);backdrop-filter:blur(14px) saturate(1
 .hint i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--gold);translate:-50% 0;animation:wheel 1.6s infinite}
 @keyframes wheel{to{transform:translateY(12px);opacity:0}}
 @media(max-width:900px){
- .seq{height:480vh}
- .pin{--MH:min(52svh,118vw)}
- .cards{left:16px;right:16px;width:auto;top:84px;translate:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .seq{height:460vh}
+ .pin{--top:76px;--cw:calc((100vw - 32px - 24px)/4)}
+ .cards{left:16px;right:16px;width:auto;top:var(--top);translate:none;gap:8px}
  .card2{aspect-ratio:1;border-radius:10px}
- .cap{left:16px;right:16px;width:auto;top:calc(96px + 23vw);translate:none}
- .cap h1,.cap h2{font-size:clamp(38px,11vw,56px)}
- .cap p{font-size:15px}.cap .yrs span{font-size:13px;padding:4px 10px}
- .cap .cta .btn{flex:1;padding:0 14px}
+ .cap,.cap.r{left:16px;right:16px;width:auto;top:calc(var(--top) + var(--cw) + 18px);bottom:auto;text-align:left}
+ .cap.r .k,.cap.r .yrs,.cap.r .cta{justify-content:flex-start}
+ .cap h1,.cap h2{font-size:clamp(34px,10.5vw,52px)}
+ .cap p{font-size:15px;margin-top:8px}.cap .yrs{margin-top:10px}.cap .yrs span{font-size:13px;padding:3px 9px}
+ .cap .cta{margin-top:14px}.cap .cta .btn{flex:1;padding:0 12px;min-height:46px;font-size:14px}
+ .pin{--MH:calc(100svh - var(--top) - var(--cw) - 250px)}
+ .masc3{height:clamp(220px,var(--MH),62vh);bottom:26px}
  .hint{display:none}
+ .hud{bottom:10px}
+ .cap .cta .btn{letter-spacing:.04em;font-size:13.5px;white-space:nowrap}
 }
+@media(max-width:400px){.logo b{display:none}.ib{width:40px;height:40px}}
 header{background:rgba(7,7,8,.82);backdrop-filter:blur(14px) saturate(1.4)}
 
 
@@ -356,9 +365,9 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px);color:#
    <div class="masc3" id="masc3"><canvas id="frames" aria-label="Mascote da Falange andando"></canvas></div>
    <div class="cards" id="cards"></div>
    <div class="cap" data-s="0"><p class="k">Desde 1990</p><h1><span class="o">Falange</span>Tricolor</h1><p>O mundo conquistado pela eterna tradição.</p></div>
-   <div class="cap" data-s="1"><p class="k">O São Paulo é</p><h2><em>Tri</em> mundial</h2><div class="yrs"><span>1992</span><span>1993</span><span>2005</span></div></div>
+   <div class="cap r" data-s="1"><p class="k">O São Paulo é</p><h2><em>Tri</em> mundial</h2><div class="yrs"><span>1992</span><span>1993</span><span>2005</span></div></div>
    <div class="cap" data-s="2"><p class="k">América do Sul</p><h2><em>Tri</em> Libertadores</h2><div class="yrs"><span>1992</span><span>1993</span><span>2005</span></div></div>
-   <div class="cap" data-s="3"><p class="k">Campeonato Brasileiro</p><h2><em>Hexa</em> campeão</h2><div class="yrs"><span>1977</span><span>1986</span><span>1991</span><span>2006</span><span>2007</span><span>2008</span></div></div>
+   <div class="cap r" data-s="3"><p class="k">Campeonato Brasileiro</p><h2><em>Hexa</em> campeão</h2><div class="yrs"><span>1977</span><span>1986</span><span>1991</span><span>2006</span><span>2007</span><span>2008</span></div></div>
    <div class="cap" data-s="4"><p class="k">Black Friday</p><h2>Tradição se <em>conquista</em></h2><p>Vista a Falange com até 60% off em toda a loja oficial.</p><div class="cta"><a class="btn b-gold" href="#ofertas">Ver Black Friday</a><a class="btn b-ghost" href="#loja">Toda a loja</a></div></div>
    <div class="hint" id="hint"><i></i>Role a página</div>
    <div class="hud"><div class="tr"><i id="bar"></i></div><div class="dots" id="dots"></div></div>
@@ -641,7 +650,7 @@ let raf=0;
 function frame(){raf=0;
  const r=sec.getBoundingClientRect(),p=clamp(-r.top/tot()),q=clamp(p/.92);
  want=Math.round(q*(N-1)*2)%N;paint();
- masc.style.transform=`scale(${.82+q*.26})`;
+ masc.style.transform=innerWidth<900?`scale(${.94+q*.06})`:`scale(${.86+q*.2})`;
  const stage=Math.min(S-1,Math.floor(q*S*.9999));
  caps.forEach((c,i)=>{const mid=(i+.5)/S,o=clamp((.4/S-Math.abs(q-mid))/(.1/S))*(i===S-1&&q>mid?1:1);const op=(i===0&&q<.05)||(i===S-1&&q>(i+.5)/S)?1:o;c.style.opacity=op;c.style.transform=`translateY(${(1-op)*30}px)`;c.classList.toggle('on',op>.5)});
  cards.forEach((c,i)=>{const st=(i+1)/S-.12,l=clamp((q-st)/.14),fr=i%2===0;const tx=(1-l)*(fr?60:-60),par=(q-.6)*(fr?-30:30),sc=.82+l*.18;
