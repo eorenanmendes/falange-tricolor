@@ -338,6 +338,131 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px);color:#
  .tg{flex:1}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+/* ================= LOJA PRÓPRIA ================= */
+.view{display:none;min-height:100vh;padding:110px 0 40px}
+body.v-loja main#topo{display:none}
+body.v-loja .view{display:block}
+.crumb{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:22px}
+.crumb a:hover{color:#fff}
+/* produto */
+.pd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.gal{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;position:sticky;top:100px}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.thumbs button{width:72px;aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:#fff;cursor:pointer}
+.thumbs button[aria-pressed=true]{border-color:var(--red2)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.big{min-width:0}
+.mainimg{aspect-ratio:1;border-radius:18px;overflow:hidden;background:#fff;position:relative}
+.mainimg img{width:100%;height:100%;object-fit:cover}
+.pd h1{font:400 clamp(34px,3.6vw,52px)/1 Anton,sans-serif;text-transform:uppercase;margin:6px 0 14px}
+.pd .pr b{font:700 34px 'Barlow Condensed',sans-serif}
+.pd .inst{font-size:14px;margin-top:4px}
+.pd .opt{margin:26px 0 8px;font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#bbb}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:44px;height:46px;border:0;background:var(--card);font-size:20px;cursor:pointer}
+.qty button:hover{background:#222}
+.qty span{min-width:44px;text-align:center;font-weight:600}
+.pd .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.pd .acts .btn{width:100%}
+.ship{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.ship form{display:flex;gap:8px;margin-top:10px}
+.ship input,.ck input,.ck select{height:48px;border-radius:12px;border:1px solid var(--line);background:#0B0B0C;padding:0 14px;font-size:16px;color:#fff;width:100%}
+.ship input:focus,.ck input:focus,.ck select:focus{outline:2px solid var(--red2);outline-offset:0;border-color:transparent}
+.ship .res{margin-top:10px;font-size:14px;color:#d0d0d5}
+.ship .res b{color:#fff}
+.desc{margin-top:26px;color:#c3c3ca;font-size:15px;border-top:1px solid var(--line);padding-top:20px}
+.desc ul{padding-left:18px;margin:8px 0 0}
+.msg{font-size:13.5px;color:var(--red2);min-height:20px;margin-top:8px}
+.rel{margin-top:70px}
+.rel .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* carrinho */
+.cart{position:fixed;inset:0;z-index:58;visibility:hidden}
+.cart.on{visibility:visible}
+.cart .bg{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:.3s}.cart.on .bg{opacity:1}
+.cart aside{position:absolute;inset:0 0 0 auto;width:min(94vw,440px);background:#0E0E10;border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:.35s cubic-bezier(.2,.7,.2,1)}
+.cart.on aside{transform:none}
+.cart header{position:static;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);background:none;backdrop-filter:none}
+.cart h3{margin:0;font:400 28px Anton,sans-serif;text-transform:uppercase}
+.citems{flex:1;overflow:auto;padding:8px 20px}
+.ci{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.ci img{width:76px;height:76px;border-radius:10px;object-fit:cover;background:#fff}
+.ci .n{font-size:14px;font-weight:600;line-height:1.3}
+.ci .s{font-size:12.5px;color:var(--mut);margin-top:2px}
+.ci .qty button{width:34px;height:34px;font-size:16px}.ci .qty span{min-width:30px;font-size:14px}
+.ci .rm{background:none;border:0;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer;margin-left:10px}
+.ci .v{font:700 17px 'Barlow Condensed',sans-serif;white-space:nowrap}
+.cfoot{padding:18px 20px;border-top:1px solid var(--line);background:#0B0B0C}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;margin:6px 0;color:#c9c9cf}
+.row b{color:#fff;white-space:nowrap}
+.row.tot{font-size:18px;color:#fff;margin-top:10px}
+.row.tot b{font:700 26px 'Barlow Condensed',sans-serif}
+.freebar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 4px}.freebar i{display:block;height:100%;background:var(--gold,#FFC72C)}
+.freetx{font-size:12.5px;color:#bdbdc4}
+.cfoot .btn{width:100%;margin-top:14px}
+.empty2{padding:60px 10px;text-align:center;color:var(--mut)}
+.cnt{position:absolute;top:3px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font:700 11px/18px Inter,sans-serif;text-align:center}
+.cnt:empty{display:none}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 140%;z-index:70;background:#fff;color:#000;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 10px 40px rgba(0,0,0,.5);transition:translate .35s cubic-bezier(.2,.8,.2,1.2)}
+.toast.on{translate:-50% 0}
+/* checkout */
+.ckw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.steps{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+.steps span{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.steps span i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#222;font-style:normal;font-size:12px}
+.steps span.on{color:#fff;border-color:var(--red)}.steps span.on i{background:var(--red)}
+.steps span.ok{color:#fff}.steps span.ok i{background:#2a8a3e}
+.ck{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.ck h2{margin:0 0 18px;font:400 30px Anton,sans-serif;text-transform:uppercase}
+.fg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.f{display:flex;flex-direction:column;gap:6px;grid-column:span 6}
+.f.h3{grid-column:span 3}.f.h2{grid-column:span 2}.f.h4{grid-column:span 4}
+.f label{font-size:13px;color:#c3c3ca;font-weight:500}
+.f .er{font-size:12px;color:var(--red2);min-height:14px}
+.f input.bad{border-color:var(--red2)}
+.ck .nav2{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.ck .nav2 .btn{min-width:180px}
+.shipopt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:14px;border:2px solid var(--red);background:rgba(225,6,0,.08);margin-top:16px}
+.shipopt small{display:block;color:#bdbdc4}
+.pay{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pay .payh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:#141417;border-bottom:1px solid var(--line);font-weight:600;flex-wrap:wrap}
+.pay .payh small{font-weight:500;color:#9a9aa3;font-size:12.5px}
+.pay .pb{padding:16px}
+.cardv{position:relative;aspect-ratio:1.586;max-width:340px;border-radius:16px;padding:20px;margin:0 auto 18px;background:linear-gradient(135deg,#2a2a30,#0d0d10 60%,#3a0606);border:1px solid #333;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.cardv .chip{width:42px;height:32px;border-radius:6px;background:linear-gradient(135deg,#d9b45a,#a47d2c)}
+.cardv .num{font:600 clamp(16px,4.6vw,21px) 'Barlow Condensed',monospace;letter-spacing:.1em;white-space:nowrap}
+.cardv .bt{display:flex;justify-content:space-between;font-size:12px;color:#bbb;text-transform:uppercase;gap:10px}
+.cardv .brand{position:absolute;right:18px;top:16px;font:700 16px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.demo{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,199,44,.08);border:1px solid rgba(255,199,44,.35);font-size:13px;color:#ffe7a3}
+.sum{position:sticky;top:100px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.sum h3{margin:0 0 10px;font:400 24px Anton,sans-serif;text-transform:uppercase}
+.sum .ci{grid-template-columns:56px minmax(0,1fr) auto;padding:10px 0}.sum .ci img{width:56px;height:56px}
+.okp{max-width:640px;margin:0 auto;text-align:center}
+.okp .ic{width:84px;height:84px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:#1f6b30;font-size:40px}
+.okp h1{font:400 clamp(38px,5vw,60px)/1 Anton,sans-serif;text-transform:uppercase;margin:0 0 10px}
+.okp .box{margin:26px 0;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}
+.okp .cta2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.olist .o{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+.olist .oh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.tag2{padding:4px 10px;border-radius:999px;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#3a2a05;color:#ffd75c}
+.pol{max-width:820px}
+.pol h2{font:400 32px Anton,sans-serif;text-transform:uppercase;margin:34px 0 10px}
+.pol p,.pol li{color:#c3c3ca}
+.pol table{width:100%;border-collapse:collapse;margin-top:10px}
+.pol td,.pol th{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px}
+.pol td.n{text-align:right;white-space:nowrap}
+@media(max-width:900px){
+ .pd,.ckw{grid-template-columns:minmax(0,1fr)}
+ .gal{position:static;grid-template-columns:minmax(0,1fr)}
+ .thumbs{flex-direction:row;order:2}
+ .thumbs button{width:64px}
+ .sum{position:static;order:-1}
+ .rel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .f.h3,.f.h2,.f.h4{grid-column:span 6}
+ .f.m3{grid-column:span 3}
+ .view{padding-top:86px}
+ .ck .nav2 .btn{flex:1;min-width:0}
+}
+.ib{position:relative}
 </style>
 </head>
 <body>
@@ -349,8 +474,8 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px);color:#
   <nav class="nav" id="nav" aria-label="Categorias"></nav>
   <div class="ico">
    <button class="ib" id="sBtn" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-   <a class="ib" href="https://falangetricolor.com.br/account" aria-label="Minha conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></a>
-   <a class="ib" href="https://falangetricolor.com.br/cart" aria-label="Sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg></a>
+   <a class="ib" href="#meus-pedidos" aria-label="Meus pedidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></a>
+   <a class="ib" href="#" data-opencart aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="cnt"></span></a>
   <button class="ib burger" id="burger" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
  </div>
@@ -418,9 +543,9 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px);color:#
     <ul class="ben" id="ben"></ul>
    </div>
    <div class="plans rv">
-    <div class="plan hl"><span class="pt">Anual · Sede</span><span class="pv">R$ 130<small> /ano</small></span><ul><li>Regata + carteirinha</li><li>10% off em material</li><li>Todos os benefícios</li></ul><a class="btn b-white" href="https://falangetricolor.com.br/products/socio-anual-semestral">Assinar anual</a></div>
-    <div class="plan"><span class="pt">Semestral</span><span class="pv">R$ 80<small> /semestre</small></span><ul><li>Carteirinha</li><li>5% off em material</li><li>Todos os benefícios</li></ul><a class="btn b-red" href="https://falangetricolor.com.br/products/socio-anual-semestral">Assinar semestral</a></div>
-    <div class="plan sub"><div><span class="pt">Associado por sub-sede</span><div class="pv">R$ 100</div></div><a class="btn b-ghost" href="https://falangetricolor.com.br/products/socio-falange-sub-sede">Associar pela sub-sede</a></div>
+    <div class="plan hl"><span class="pt">Anual · Sede</span><span class="pv">R$ 130<small> /ano</small></span><ul><li>Regata + carteirinha</li><li>10% off em material</li><li>Todos os benefícios</li></ul><a class="btn b-white" href="#p-socio-anual">Assinar anual</a></div>
+    <div class="plan"><span class="pt">Semestral</span><span class="pv">R$ 80<small> /semestre</small></span><ul><li>Carteirinha</li><li>5% off em material</li><li>Todos os benefícios</li></ul><a class="btn b-red" href="#p-socio-semestral">Assinar semestral</a></div>
+    <div class="plan sub"><div><span class="pt">Associado por sub-sede</span><div class="pv">R$ 100</div></div><a class="btn b-ghost" href="#p-socio-sub-sede">Associar pela sub-sede</a></div>
    </div>
   </div>
  </section>
@@ -433,7 +558,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px);color:#
     <h2 class="big">O mundo conquistado pela tradição</h2>
     <p style="margin-top:22px">Desde 1990, a Torcida Falange Tricolor acompanha o São Paulo nas arquibancadas, nas caravanas e nas ruas. São 36 anos de dedicação, amizades e amor ao SPFC, passados de geração em geração.</p>
     <div class="stats"><div><b>1990</b><span>Fundação</span></div><div><b>36</b><span>Anos de história</span></div><div><b>1</b><span>Só amor: o SPFC</span></div></div>
-    <a class="link" href="https://falangetricolor.com.br/pages/nossa-historia">Conheça a nossa história →</a>
+    <a class="link" href="#loja">Vista a Falange →</a>
    </div>
   </div>
  </section>
@@ -448,7 +573,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px);color:#
     <details><summary>Como me tornar sócio-torcedor?</summary><div class="ans">É bem simples: basta acessar e preencher nosso formulário. Não leva nem 5 minutos. <a class="link" href="#socio">Ver planos</a></div></details>
     <details><summary>Quais os benefícios de ser sócio?</summary><div class="ans">Desconto em ingressos, em artigos da Torcida, em caravanas e em festas e eventos, além de acesso ao grupo oficial da Torcida Falange Tricolor.<ul><li>Anual: regata + carteirinha e 10% de desconto em material (R$ 130)</li><li>Semestral: carteirinha e 5% de desconto em material (R$ 80)</li></ul></div></details>
     <details><summary>Qual a qualidade do material?</summary><div class="ans">Trabalhamos com malha 100% algodão e fornecedores renomados. A qualidade aqui é tradição.</div></details>
-    <details><summary>Como trocar um produto?</summary><div class="ans">Confira a nossa <a class="link" href="https://falangetricolor.com.br/policies/refund-policy">política de trocas</a> ou chame o atendimento pelo WhatsApp.</div></details>
+    <details><summary>Como trocar um produto?</summary><div class="ans">Confira a nossa <a class="link" href="#politicas">política de trocas</a> ou chame o atendimento pelo WhatsApp.</div></details>
     <details><summary>Como cancelar minha inscrição?</summary><div class="ans">Envie um e-mail solicitando o cancelamento para atendimento@falangetricolor.com.br.</div></details>
    </div>
   </div>
@@ -461,6 +586,16 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px);color:#
   </div></div>
  </section>
 </main>
+<section class="view" id="view" aria-live="polite"><div class="wrap" id="viewIn"></div></section>
+<div class="cart" id="cart" role="dialog" aria-modal="true" aria-label="Carrinho">
+ <div class="bg" data-cx></div>
+ <aside>
+  <header><h3>Seu carrinho</h3><button class="ib" data-cx aria-label="Fechar carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="citems" id="citems"></div>
+  <div class="cfoot" id="cfoot"></div>
+ </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <footer>
  <div class="wrap ft">
@@ -474,12 +609,12 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px);color:#
   </div>
   <div><h4>Loja</h4><ul id="fcat"></ul></div>
   <div><h4>Institucional</h4><ul>
-   <li><a href="https://falangetricolor.com.br/pages/nossa-historia">Nossa história</a></li>
+   <li><a href="#historia">Nossa história</a></li>
    <li><a href="#socio">Seja sócio-torcedor</a></li>
-   <li><a href="https://falangetricolor.com.br/policies/shipping-policy">Política de frete</a></li>
-   <li><a href="https://falangetricolor.com.br/policies/refund-policy">Trocas e reembolso</a></li>
-   <li><a href="https://falangetricolor.com.br/policies/privacy-policy">Privacidade</a></li>
-   <li><a href="https://falangetricolor.com.br/policies/terms-of-service">Termos de serviço</a></li>
+   <li><a href="#politicas">Frete e prazos</a></li>
+   <li><a href="#politicas">Trocas e devoluções</a></li>
+   <li><a href="#politicas">Privacidade</a></li>
+   <li><a href="#meus-pedidos">Meus pedidos</a></li>
   </ul></div>
   <div><h4>Atendimento</h4><ul>
    <li><a href="https://wa.me/5511936245413">WhatsApp (11) 93624-5413</a></li>
@@ -527,7 +662,6 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px);color:#
 {
 
 const CDN='https://cdn.shopify.com/s/files/1/0571/7753/8647/files/';
-const LOJA='https://falangetricolor.com.br/products/';
 // nome ~ categoria ~ preço ~ preço antigo ~ foto ~ link ~ tamanhos (! = esgotado) ~ 2ª foto
 const RAW=`Adesivo Holográfico 36 anos~Souvenirs~20~0~Adesivo36anos.jpg~adesivo-holografico-36-anos~~Adesivo36anos2.jpg
 Adesivo Falange Mirim~Souvenirs~5~7~Adesivo_Mirim.jpg~adesivo-campeao-de-tudo~~
@@ -675,7 +809,7 @@ const card=p=>`<article class="card">
  <div class="ph"><img loading="lazy" src="${img(p.f,600)}" alt="${esc(p.n)}">${p.f2?`<img class="b2" loading="lazy" src="${img(p.f2,600)}" alt="">`:''}
   <div class="badges">${p.out?'<span class="bd">Esgotado</span>':''}${p.off&&!p.out?`<span class="bd off">-${p.off}%</span>`:''}${p.mv?'<span class="bd">Mais vendido</span>':''}</div>
   <button class="qv" data-qv="${p.i}">Compra rápida</button></div>
- <div class="info"><p class="cat-l">${esc(nomeCat(p.c))}</p><h3 class="nm"><a href="${LOJA}${esc(p.h)}">${esc(p.n)}</a></h3>
+ <div class="info"><p class="cat-l">${esc(nomeCat(p.c))}</p><h3 class="nm"><a href="#p-${esc(p.h)}">${esc(p.n)}</a></h3>
   <div class="pr"><b class="${p.old?'sale':''}">${brl(p.pr)}</b>${p.old?`<s>${brl(p.old)}</s>`:''}</div>${p.pr>=60?`<div class="inst">ou 6x de ${brl(p.pr/6)}</div>`:''}</div></article>`;
 
 /* ofertas */
@@ -723,10 +857,11 @@ function openQ(p){
  $('#mInst').textContent=p.pr>=60?`ou 6x de ${brl(p.pr/6)} no cartão`:'';
  const ok=p.sizes.some(z=>z.ok);
  $('#mSizes').innerHTML=p.sizes.length?`<div class="sizes" role="group" aria-label="Tamanho">${p.sizes.map(z=>`<button class="sz" ${z.ok?'':'disabled'} data-sz="${esc(z.n)}" aria-pressed="false">${esc(z.n)}</button>`).join('')}</div><p class="note">${ok?'Tamanhos riscados estão esgotados.':'Todos os tamanhos estão esgotados no momento.'}</p>`:'<p class="note" style="margin-top:22px">Produto sem variação de tamanho.</p>';
- const buy=$('#mBuy');buy.href=LOJA+p.h;buy.textContent=p.out?'Ver na loja':'Comprar';
+ const buy=$('#mBuy');buy.href='#p-'+p.h;buy.textContent=p.out?'Ver detalhes':'Adicionar ao carrinho';
+ buy.onclick=e=>{if(p.out){closeQ();return}e.preventDefault();const s=$('#mSizes').querySelector('.sz[aria-pressed=true]');if(p.sizes.length&&!s){$('#mSizes').querySelector('.note').textContent='Escolha um tamanho para adicionar.';return}closeQ();window.__loja.addCart(p.h,s?s.dataset.sz:'',1);window.__loja.openCart()};
  const ask=sz=>`https://wa.me/5511936245413?text=${encodeURIComponent('Olá! Tenho uma dúvida sobre o produto '+p.n+(sz?' (tamanho '+sz+')':''))}`;
  $('#mAsk').href=ask('');
- $('#mSizes').onclick=e=>{const b=e.target.closest('.sz');if(!b||b.disabled)return;$('#mSizes').querySelectorAll('.sz').forEach(x=>x.setAttribute('aria-pressed',x===b));buy.textContent='Comprar tamanho '+b.dataset.sz;$('#mAsk').href=ask(b.dataset.sz)};
+ $('#mSizes').onclick=e=>{const b=e.target.closest('.sz');if(!b||b.disabled)return;$('#mSizes').querySelectorAll('.sz').forEach(x=>x.setAttribute('aria-pressed',x===b));buy.textContent='Adicionar tamanho '+b.dataset.sz;$('#mAsk').href=ask(b.dataset.sz)};
  modal.classList.add('on');lock(true);modal.querySelector('.x').focus();
 }
 const closeQ=()=>{modal.classList.remove('on');lock(false);last&&last.focus()};
@@ -752,6 +887,219 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 $('#nf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ne').value.trim(),o=$('#nm');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){o.textContent='Digite um e-mail válido.';return}
  o.textContent='Inscrição feita! Você vai receber as novidades da Falange.';e.target.reset()});
+/* ================= LOJA PRÓPRIA: produto, carrinho, checkout ================= */
+{
+/* ---- CONFIGURAÇÃO (ajustar com a Falange) ---- */
+const PARCELAS_MAX=6;            // parcelas no cartão
+const FRETE_GRATIS_ACIMA=299;    // R$ (provisório)
+const FRETE=[                    // valores e prazos provisórios, por região
+ {id:'sp',nome:'São Paulo',ufs:['SP'],valor:15.9,prazo:'2 a 4 dias úteis'},
+ {id:'se',nome:'Sudeste',ufs:['RJ','MG','ES'],valor:22.9,prazo:'4 a 7 dias úteis'},
+ {id:'sul',nome:'Sul',ufs:['PR','SC','RS'],valor:27.9,prazo:'5 a 8 dias úteis'},
+ {id:'co',nome:'Centro-Oeste',ufs:['DF','GO','MT','MS'],valor:32.9,prazo:'6 a 10 dias úteis'},
+ {id:'ne',nome:'Nordeste',ufs:['BA','SE','AL','PE','PB','RN','CE','PI','MA'],valor:39.9,prazo:'7 a 12 dias úteis'},
+ {id:'n',nome:'Norte',ufs:['PA','AP','AM','RR','AC','RO','TO'],valor:44.9,prazo:'8 a 14 dias úteis'}];
+const SOCIO=[
+ {i:'s1',h:'socio-anual',n:'Sócio-Falange Anual (Sede)',c:'Sócio',pr:130,old:0,f:'',sizes:[{n:'PP',ok:true},{n:'P',ok:true},{n:'M',ok:true},{n:'G',ok:true},{n:'GG',ok:true},{n:'XG',ok:true}],socio:'Regata + carteirinha e 10% off em material. O tamanho é o da regata.'},
+ {i:'s2',h:'socio-semestral',n:'Sócio-Falange Semestral',c:'Sócio',pr:80,old:0,f:'',sizes:[],socio:'Carteirinha e 5% off em material.'},
+ {i:'s3',h:'socio-sub-sede',n:'Sócio-Falange Sub-sede',c:'Sócio',pr:100,old:0,f:'',sizes:[],socio:'Para quem é associado por uma sub-sede da Falange.'}];
+const ALL=[...P,...SOCIO];const byH=Object.fromEntries(ALL.map(p=>[p.h,p]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---- CEP → UF (pelas faixas oficiais dos Correios, sem internet) ---- */
+const FX=[[1000,19999,'SP'],[20000,28999,'RJ'],[29000,29999,'ES'],[30000,39999,'MG'],[40000,48999,'BA'],[49000,49999,'SE'],[50000,56999,'PE'],[57000,57999,'AL'],[58000,58999,'PB'],[59000,59999,'RN'],[60000,63999,'CE'],[64000,64999,'PI'],[65000,65999,'MA'],[66000,68899,'PA'],[68900,68999,'AP'],[69000,69299,'AM'],[69300,69399,'RR'],[69400,69899,'AM'],[69900,69999,'AC'],[70000,72799,'DF'],[72800,72999,'GO'],[73000,73699,'DF'],[73700,76799,'GO'],[76800,76999,'RO'],[77000,77999,'TO'],[78000,78899,'MT'],[79000,79999,'MS'],[80000,87999,'PR'],[88000,89999,'SC'],[90000,99999,'RS']];
+const onlyD=s=>String(s||'').replace(/\D/g,'');
+const ufDoCep=c=>{c=onlyD(c);if(c.length!==8)return null;const n=+c.slice(0,5);const r=FX.find(([a,b])=>n>=a&&n<=b);return r?r[2]:null};
+const regiao=uf=>FRETE.find(r=>r.ufs.includes(uf));
+const freteDe=(uf,sub)=>{const r=regiao(uf);if(!r)return null;return{...r,valor:sub>=FRETE_GRATIS_ACIMA?0:r.valor}};
+const buscaCep=async c=>{try{const r=await fetch(`https://viacep.com.br/ws/${onlyD(c)}/json/`);const j=await r.json();return j.erro?null:j}catch(e){return null}};
+
+/* ---- carrinho ---- */
+let cart=store.get('falangeCart',[]).filter(it=>byH[it.h]);
+const saveCart=()=>{store.set('falangeCart',cart);drawCart();updCount()};
+const subtotal=()=>cart.reduce((s,it)=>s+byH[it.h].pr*it.q,0);
+const nItens=()=>cart.reduce((s,it)=>s+it.q,0);
+function addCart(h,size,q=1){const k=cart.find(it=>it.h===h&&it.s===(size||''));if(k)k.q=Math.min(10,k.q+q);else cart.push({h,s:size||'',q});saveCart();toast('Adicionado ao carrinho');}
+const thumb=p=>p.f?img(p.f,200):'https://cdn.shopify.com/s/files/1/0571/7753/8647/files/Design-sem-nome-2023-05-03T120930.222.png?width=200';
+let tT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2200)}
+function updCount(){document.querySelectorAll('.cnt').forEach(e=>e.textContent=nItens()||'')}
+const itemHTML=(it,i,edit)=>{const p=byH[it.h];return `<div class="ci"><img src="${thumb(p)}" alt=""><div><div class="n">${esc(p.n)}</div><div class="s">${it.s?'Tamanho '+esc(it.s)+' · ':''}${brl(p.pr)}</div>${edit?`<div style="margin-top:8px;display:flex;align-items:center"><div class="qty"><button data-dq="${i}" aria-label="Diminuir">−</button><span>${it.q}</span><button data-iq="${i}" aria-label="Aumentar">+</button></div><button class="rm" data-rm="${i}">Remover</button></div>`:`<div class="s">Qtd: ${it.q}</div>`}</div><div class="v">${brl(p.pr*it.q)}</div></div>`};
+function freeBar(sub){const f=Math.min(1,sub/FRETE_GRATIS_ACIMA);return `<div class="freebar"><i style="width:${f*100}%"></i></div><div class="freetx">${sub>=FRETE_GRATIS_ACIMA?'Você ganhou <b>frete grátis</b>!':`Faltam <b>${brl(FRETE_GRATIS_ACIMA-sub)}</b> para o frete grátis`}</div>`}
+function drawCart(){
+ const sub=subtotal();
+ $('#citems').innerHTML=cart.length?cart.map((it,i)=>itemHTML(it,i,true)).join(''):'<div class="empty2">Seu carrinho está vazio.<br><br><a class="btn b-red" href="#loja" data-cx>Ver produtos</a></div>';
+ $('#cfoot').innerHTML=cart.length?`${freeBar(sub)}<div class="row tot"><span>Subtotal</span><b>${brl(sub)}</b></div><div class="row"><span>ou até ${PARCELAS_MAX}x de ${brl(sub/PARCELAS_MAX)}</span></div><a class="btn b-red" href="#checkout" data-cx>Finalizar compra</a><a class="btn b-ghost" style="margin-top:8px" href="#loja" data-cx>Continuar comprando</a>`:'';
+}
+const cartEl=$('#cart');
+const openCart=()=>{drawCart();cartEl.classList.add('on');lock(true)};
+const closeCart=()=>{cartEl.classList.remove('on');lock(false)};
+cartEl.addEventListener('click',e=>{
+ const b=e.target.closest('[data-dq],[data-iq],[data-rm],[data-cx]');if(!b)return;
+ if(b.dataset.dq!==undefined){const it=cart[+b.dataset.dq];it.q--;if(it.q<1)cart.splice(+b.dataset.dq,1);saveCart()}
+ else if(b.dataset.iq!==undefined){const it=cart[+b.dataset.iq];it.q=Math.min(10,it.q+1);saveCart()}
+ else if(b.dataset.rm!==undefined){cart.splice(+b.dataset.rm,1);saveCart()}
+ else closeCart();
+});
+document.addEventListener('click',e=>{if(e.target.closest('[data-opencart]')){e.preventDefault();openCart()}});
+
+/* ---- páginas (rotas pelo #) ---- */
+const vIn=$('#viewIn');let homeY=0;
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ const loja=h.startsWith('p-')||['checkout','meus-pedidos','politicas'].includes(h)||h.startsWith('pedido-');
+ if(loja&&!document.body.classList.contains('v-loja'))homeY=scrollY;
+ document.body.classList.toggle('v-loja',loja);
+ if(!loja){if(document.body.dataset.was==='1'){document.body.dataset.was='';const t=document.getElementById(h);requestAnimationFrame(()=>{if(t)t.scrollIntoView();else scrollTo(0,homeY)})}return}
+ document.body.dataset.was='1';
+ if(h.startsWith('p-'))pageProduto(h.slice(2));
+ else if(h==='checkout')pageCheckout();
+ else if(h.startsWith('pedido-'))pagePedido(h.slice(7));
+ else if(h==='meus-pedidos')pagePedidos();
+ else if(h==='politicas')pagePoliticas();
+ scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---- página do produto ---- */
+function pageProduto(hd){
+ const p=byH[hd];if(!p){vIn.innerHTML='<p class="empty2">Produto não encontrado. <a class="link" href="#loja">Voltar para a loja</a></p>';return}
+ const pics=[p.f,p.f2].filter(Boolean);let sel='',q=1;
+ const rel=P.filter(x=>x.c===p.c&&x.h!==p.h&&!x.out).slice(0,4);
+ vIn.innerHTML=`<nav class="crumb"><a href="#topo">Início</a><span>/</span><a href="#loja" data-cat="${esc(p.c)}">${esc(nomeCat(p.c))}</a><span>/</span><span>${esc(p.n)}</span></nav>
+ <div class="pd">
+  <div class="gal">${pics.length>1?`<div class="thumbs">${pics.map((f,i)=>`<button aria-pressed="${!i}" data-pic="${i}"><img src="${img(f,200)}" alt=""></button>`).join('')}</div>`:'<div></div>'}
+   <div class="big"><div class="mainimg"><img id="pimg" src="${pics[0]?img(pics[0],1000):thumb(p)}" alt="${esc(p.n)}"><div class="badges">${p.off&&!p.out?`<span class="bd off">-${p.off}%</span>`:''}${p.out?'<span class="bd">Esgotado</span>':''}</div></div></div></div>
+  <div>
+   <p class="cat-l">${esc(nomeCat(p.c))}</p><h1>${esc(p.n)}</h1>
+   <div class="pr"><b class="${p.old?'sale':''}">${brl(p.pr)}</b>${p.old?`<s>${brl(p.old)}</s>`:''}</div>
+   <div class="inst">ou até ${PARCELAS_MAX}x de ${brl(p.pr/PARCELAS_MAX)} no cartão</div>
+   ${p.sizes.length?`<p class="opt">Tamanho</p><div class="sizes" id="psz" style="margin:0">${p.sizes.map(z=>`<button class="sz" ${z.ok?'':'disabled'} data-sz="${esc(z.n)}" aria-pressed="false">${esc(z.n)}</button>`).join('')}</div>`:''}
+   <p class="opt">Quantidade</p><div class="qty"><button id="qm" aria-label="Diminuir">−</button><span id="qv">1</span><button id="qp" aria-label="Aumentar">+</button></div>
+   <div class="msg" id="pmsg"></div>
+   <div class="acts"><button class="btn b-ghost" id="padd" ${p.out?'disabled':''}>Adicionar ao carrinho</button><button class="btn b-red" id="pbuy" ${p.out?'disabled':''}>${p.out?'Esgotado':'Comprar agora'}</button></div>
+   <div class="ship"><b>Calcular frete</b><form id="pship"><input inputmode="numeric" maxlength="9" placeholder="Digite seu CEP" aria-label="CEP" id="pcep"><button class="btn b-white" style="min-height:48px">OK</button></form><div class="res" id="pfr"></div></div>
+   <div class="desc"><b>Sobre o produto</b><p>${p.socio?esc(p.socio):'Produto oficial da Torcida Falange Tricolor 1990. A qualidade aqui é tradição.'}</p><ul><li>Trocas em até 7 dias após o recebimento</li><li>Atendimento pelo WhatsApp (11) 93624-5413</li></ul></div>
+  </div>
+ </div>
+ ${rel.length?`<div class="rel"><p class="lbl">Você também vai curtir</p><h2 class="big" style="font-size:clamp(32px,4vw,52px);margin-bottom:24px">Mais ${esc(nomeCat(p.c))}</h2><div class="grid">${rel.map(card).join('')}</div></div>`:''}`;
+ vIn.querySelectorAll('[data-pic]').forEach(b=>b.onclick=()=>{$('#pimg').src=img(pics[+b.dataset.pic],1000);vIn.querySelectorAll('[data-pic]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ const sz=$('#psz');if(sz)sz.onclick=e=>{const b=e.target.closest('.sz');if(!b||b.disabled)return;sel=b.dataset.sz;sz.querySelectorAll('.sz').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pmsg').textContent=''};
+ $('#qm').onclick=()=>{q=Math.max(1,q-1);$('#qv').textContent=q};$('#qp').onclick=()=>{q=Math.min(10,q+1);$('#qv').textContent=q};
+ const ok=()=>{if(p.sizes.length&&!sel){$('#pmsg').textContent='Escolha um tamanho.';return false}return true};
+ $('#padd').onclick=()=>{if(!ok())return;addCart(p.h,sel,q);openCart()};
+ $('#pbuy').onclick=()=>{if(!ok())return;addCart(p.h,sel,q);location.hash='checkout'};
+ $('#pcep').oninput=e=>{let v=onlyD(e.target.value).slice(0,8);e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v};
+ $('#pship').onsubmit=e=>{e.preventDefault();const uf=ufDoCep($('#pcep').value),o=$('#pfr');if(!uf){o.textContent='CEP inválido. Confira os 8 números.';return}
+  const f=freteDe(uf,p.pr*q);o.innerHTML=`Entrega para <b>${uf}</b> (${f.nome}): <b>${f.valor?brl(f.valor):'Grátis'}</b> · ${f.prazo}${f.valor?`<br><small>Frete grátis em compras acima de ${brl(FRETE_GRATIS_ACIMA)}</small>`:''}`};
+}
+
+/* ---- validações ---- */
+const cpfOk=c=>{c=onlyD(c);if(c.length!==11||/^(\d)\1+$/.test(c))return false;for(const t of[9,10]){let s=0;for(let i=0;i<t;i++)s+=+c[i]*(t+1-i);const d=(s*10)%11%10;if(d!==+c[t])return false}return true};
+const luhn=n=>{n=onlyD(n);let s=0,a=false;for(let i=n.length-1;i>=0;i--){let d=+n[i];if(a){d*=2;if(d>9)d-=9}s+=d;a=!a}return n.length>=13&&s%10===0};
+const bandeira=n=>{n=onlyD(n);if(/^4/.test(n))return'Visa';if(/^(5[1-5]|2[2-7])/.test(n))return'Mastercard';if(/^3[47]/.test(n))return'Amex';if(/^(4011|4312|4389|4514|4576|5041|5066|5067|509|6277|6362|6363|650|6516|6550)/.test(n))return'Elo';if(/^(606282|3841)/.test(n))return'Hipercard';return''};
+const mask=(v,m)=>{v=onlyD(v);let o='',j=0;for(const ch of m){if(j>=v.length)break;if(ch==='9')o+=v[j++];else o+=ch}return o};
+
+/* ---- checkout ---- */
+let ck=store.get('falangeCk',{step:1,d:{}});
+function pageCheckout(){
+ if(!cart.length){vIn.innerHTML=`<div class="okp"><h1>Carrinho vazio</h1><p>Escolha seus produtos para finalizar a compra.</p><div class="cta2"><a class="btn b-red" href="#loja">Ver produtos</a></div></div>`;return}
+ const d=ck.d,st=ck.step,sub=subtotal(),uf=ufDoCep(d.cep),fr=uf?freteDe(uf,sub):null,tot=sub+(fr?fr.valor:0);
+ const stp=(n,t)=>`<span class="${st===n?'on':st>n?'ok':''}"><i>${st>n?'✓':n}</i>${t}</span>`;
+ const F=(id,lab,cls='',attrs='')=>`<div class="f ${cls}"><label for="${id}">${lab}</label><input id="${id}" name="${id}" value="${esc(d[id]||'')}" ${attrs}><span class="er" id="er-${id}"></span></div>`;
+ let body='';
+ if(st===1)body=`<h2>Seus dados</h2><div class="fg">${F('nome','Nome completo','','autocomplete="name"')}${F('email','E-mail','h3','type="email" autocomplete="email"')}${F('tel','Celular (WhatsApp)','h3','inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"')}${F('cpf','CPF','h3','inputmode="numeric" placeholder="000.000.000-00"')}</div><div class="nav2"><a class="btn b-ghost" href="#loja">Continuar comprando</a><button class="btn b-red" data-next>Ir para entrega</button></div>`;
+ if(st===2)body=`<h2>Entrega</h2><div class="fg">${F('cep','CEP','h2 m3','inputmode="numeric" placeholder="00000-000" autocomplete="postal-code"')}${F('rua','Endereço','h4','autocomplete="address-line1"')}${F('num','Número','h2 m3')}${F('comp','Complemento (opcional)','h4')}${F('bairro','Bairro','h3')}${F('cidade','Cidade','h2 m3','autocomplete="address-level2"')}${F('uf','UF','h2 m3','maxlength="2" autocomplete="address-level1"')}</div>
+  <div id="shipopt">${fr?shipBox(fr):''}</div><div class="nav2"><button class="btn b-ghost" data-back>Voltar</button><button class="btn b-red" data-next>Ir para pagamento</button></div>`;
+ if(st===3){const parc=Array.from({length:PARCELAS_MAX},(_,i)=>`<option value="${i+1}">${i+1}x de ${brl(tot/(i+1))}${i?'':' (à vista)'}</option>`).join('');
+  body=`<h2>Pagamento</h2><div class="pay"><div class="payh"><span>💳 Cartão de crédito</span><small>Pagamento seguro processado pelo Mercado Pago</small></div><div class="pb">
+  <div class="cardv" aria-hidden="true"><span class="brand" id="cvb"></span><div class="chip"></div><div class="num" id="cvn">•••• •••• •••• ••••</div><div class="bt"><span id="cvh">NOME NO CARTÃO</span><span id="cvv">MM/AA</span></div></div>
+  <div class="fg">${F('cnum','Número do cartão','','inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000"')}${F('chol','Nome impresso no cartão','','autocomplete="cc-name"')}${F('cexp','Validade','h3 m3','inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA"')}${F('ccvv','Código de segurança','h3 m3','inputmode="numeric" autocomplete="cc-csc" placeholder="CVV"')}
+  <div class="f"><label for="cpar">Parcelas</label><select id="cpar">${parc}</select></div></div>
+  <div class="demo"><span>⚠️</span><span><b>Modo demonstração.</b> O Mercado Pago ainda não está conectado: nenhuma cobrança é feita e os dados do cartão não são salvos nem enviados.</span></div></div></div>
+  <div class="nav2"><button class="btn b-ghost" data-back>Voltar</button><button class="btn b-red" data-pay>Pagar ${brl(tot)}</button></div>`;
+  ['cnum','chol','cexp','ccvv'].forEach(k=>d[k]='');}
+ vIn.innerHTML=`<nav class="crumb"><a href="#topo">Início</a><span>/</span><span>Finalizar compra</span></nav>
+ <div class="steps">${stp(1,'Dados')}${stp(2,'Entrega')}${stp(3,'Pagamento')}</div>
+ <div class="ckw"><div class="ck" id="ckf">${body}</div>
+ <aside class="sum"><h3>Resumo</h3>${cart.map((it,i)=>itemHTML(it,i,false)).join('')}
+  <div class="row" style="margin-top:12px"><span>Subtotal</span><b>${brl(sub)}</b></div>
+  <div class="row"><span>Frete${fr?` (${fr.nome})`:''}</span><b>${fr?(fr.valor?brl(fr.valor):'Grátis'):'Informe o CEP'}</b></div>
+  ${freeBar(sub)}
+  <div class="row tot"><span>Total</span><b>${brl(tot)}</b></div>
+  <div class="row"><span>ou até ${PARCELAS_MAX}x de ${brl(tot/PARCELAS_MAX)}</span></div>
+  ${st>1?`<div class="row" style="margin-top:12px;display:block;font-size:13px">Entregar para <b>${esc(d.nome||'')}</b>${st>2?`<br>${esc(d.rua||'')}, ${esc(d.num||'')} ${esc(d.comp||'')} · ${esc(d.bairro||'')} · ${esc(d.cidade||'')}/${esc(d.uf||'')}`:''}</div>`:''}
+ </aside></div>`;
+ bindCk();
+}
+const shipBox=f=>`<div class="shipopt"><div><b>Entrega padrão</b><small>${f.prazo} · região ${f.nome}</small></div><b>${f.valor?brl(f.valor):'Grátis'}</b></div>`;
+function bindCk(){
+ const f=$('#ckf'),d=ck.d,v=id=>(($('#'+id)||{}).value||'').trim();
+ const er=(id,m)=>{const e=$('#er-'+id);if(e)e.textContent=m||'';const i=$('#'+id);if(i)i.classList.toggle('bad',!!m);return !m};
+ const keep=()=>{f.querySelectorAll('input').forEach(i=>{if(!/^c(num|hol|exp|cvv)$/.test(i.id))d[i.id]=i.value});store.set('falangeCk',ck)};
+ const masks={cpf:'999.999.999-99',tel:'(99) 99999-9999',cep:'99999-999',cnum:'9999 9999 9999 9999',cexp:'99/99',ccvv:'9999'};
+ f.addEventListener('input',e=>{const i=e.target;if(masks[i.id])i.value=mask(i.value,masks[i.id]);if(i.id==='uf')i.value=i.value.toUpperCase().replace(/[^A-Z]/g,'');
+  if(i.id==='cnum'){const b=bandeira(i.value);$('#cvb').textContent=b;$('#cvn').textContent=(i.value+' •••• •••• •••• ••••').slice(0,19).replace(/\d(?=.{5})/g,'•')}
+  if(i.id==='chol')$('#cvh').textContent=i.value.toUpperCase()||'NOME NO CARTÃO';
+  if(i.id==='cexp')$('#cvv').textContent=i.value||'MM/AA';
+  if(i.id==='cep'&&onlyD(i.value).length===8){const uf=ufDoCep(i.value);if(uf){$('#uf').value=uf;const fr=freteDe(uf,subtotal());$('#shipopt').innerHTML=shipBox(fr)}
+   buscaCep(i.value).then(j=>{if(!j)return;[['rua','logradouro'],['bairro','bairro'],['cidade','localidade'],['uf','uf']].forEach(([a,b])=>{if(j[b]&&!$('#'+a).value)$('#'+a).value=j[b]});$('#num').focus()})}
+  keep();er(i.id,'')});
+ f.addEventListener('click',e=>{
+  if(e.target.closest('[data-back]')){keep();ck.step--;store.set('falangeCk',ck);pageCheckout();scrollTo(0,0)}
+  if(e.target.closest('[data-next]')){keep();let ok=true;
+   if(ck.step===1){ok=er('nome',v('nome').split(' ').filter(Boolean).length<2?'Digite nome e sobrenome.':'')&ok;ok=er('email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))?'':'E-mail inválido.')&ok;ok=er('tel',onlyD(v('tel')).length<10?'Celular inválido.':'')&ok;ok=er('cpf',cpfOk(v('cpf'))?'':'CPF inválido.')&ok}
+   if(ck.step===2){const uf=ufDoCep(v('cep'));ok=er('cep',uf?'':'CEP inválido.')&ok;['rua','num','bairro','cidade'].forEach(k=>{ok=er(k,v(k)?'':'Obrigatório.')&ok});ok=er('uf',/^[A-Z]{2}$/.test(v('uf'))&&regiao(v('uf'))?'':'UF inválida.')&ok}
+   if(ok){ck.step++;store.set('falangeCk',ck);pageCheckout();scrollTo(0,0)}else{const b=f.querySelector('.bad');if(b)b.focus()}}
+  if(e.target.closest('[data-pay]')){let ok=true;const cn=v('cnum'),ex=v('cexp');
+   ok=er('cnum',luhn(cn)?'':'Número do cartão inválido.')&ok;ok=er('chol',v('chol').length>3?'':'Digite o nome como está no cartão.')&ok;
+   const[mm,aa]=ex.split('/').map(Number);const now=new Date(),y=now.getFullYear()%100,m=now.getMonth()+1;
+   ok=er('cexp',mm>=1&&mm<=12&&(aa>y||(aa===y&&mm>=m))?'':'Validade inválida.')&ok;ok=er('ccvv',onlyD(v('ccvv')).length>=3?'':'CVV inválido.')&ok;
+   if(!ok){const b=f.querySelector('.bad');if(b)b.focus();return}
+   finalizar({parcelas:+$('#cpar').value,bandeira:bandeira(cn)||'Cartão',final:onlyD(cn).slice(-4)});}
+ });
+}
+/* pedido: hoje fica salvo no navegador. Com o Supabase, aqui entra o insert na tabela "pedidos"
+   e a criação do pagamento no Mercado Pago (o cartão é tokenizado pelo próprio Mercado Pago). */
+function finalizar(pg){
+ const d=ck.d,sub=subtotal(),fr=freteDe(ufDoCep(d.cep),sub),tot=sub+fr.valor;
+ const num='FT'+Date.now().toString().slice(-7);
+ const pedido={num,data:new Date().toISOString(),status:'Aguardando pagamento (demonstração)',itens:cart.map(it=>({h:it.h,n:byH[it.h].n,s:it.s,q:it.q,pr:byH[it.h].pr})),subtotal:sub,frete:fr.valor,regiao:fr.nome,prazo:fr.prazo,total:tot,
+  cliente:{nome:d.nome,email:d.email,tel:d.tel,cpf:d.cpf},entrega:{cep:d.cep,rua:d.rua,num:d.num,comp:d.comp,bairro:d.bairro,cidade:d.cidade,uf:d.uf},pagamento:{metodo:'Cartão de crédito',...pg}};
+ const ps=store.get('falangePedidos',[]);ps.unshift(pedido);store.set('falangePedidos',ps.slice(0,30));
+ cart=[];saveCart();ck={step:1,d:{nome:d.nome,email:d.email,tel:d.tel,cpf:d.cpf}};store.set('falangeCk',ck);
+ location.hash='pedido-'+num;
+}
+const pedidoBox=o=>`<div class="oh"><b>Pedido ${esc(o.num)}</b><span class="tag2">${esc(o.status)}</span></div><div style="font-size:13px;color:var(--mut)">${new Date(o.data).toLocaleString('pt-BR')}</div>
+ ${o.itens.map(i=>`<div class="row"><span>${i.q}× ${esc(i.n)}${i.s?' ('+esc(i.s)+')':''}</span><b>${brl(i.pr*i.q)}</b></div>`).join('')}
+ <div class="row"><span>Frete (${esc(o.regiao)})</span><b>${o.frete?brl(o.frete):'Grátis'}</b></div><div class="row tot"><span>Total</span><b>${brl(o.total)}</b></div>
+ <div class="row" style="display:block;font-size:13px">${esc(o.pagamento.bandeira)} final ${esc(o.pagamento.final)} · ${o.pagamento.parcelas}x de ${brl(o.total/o.pagamento.parcelas)}<br>Entrega: ${esc(o.entrega.rua)}, ${esc(o.entrega.num)} · ${esc(o.entrega.cidade)}/${esc(o.entrega.uf)} · ${esc(o.prazo)}</div>`;
+function pagePedido(num){
+ const o=store.get('falangePedidos',[]).find(x=>x.num===num);
+ if(!o){vIn.innerHTML='<p class="empty2">Pedido não encontrado neste navegador. <a class="link" href="#meus-pedidos">Meus pedidos</a></p>';return}
+ const wa=`https://wa.me/5511936245413?text=${encodeURIComponent(`Olá! Fiz o pedido ${o.num} no site da Falange (${brl(o.total)}).`)}`;
+ vIn.innerHTML=`<div class="okp"><div class="ic">✓</div><h1>Pedido recebido!</h1><p>Valeu, ${esc(o.cliente.nome.split(' ')[0])}! Enviamos os detalhes para <b>${esc(o.cliente.email)}</b>.</p>
+ <div class="box olist"><div class="o" style="margin:0;border:0;padding:0;background:none">${pedidoBox(o)}</div></div>
+ <div class="demo" style="text-align:left;margin-bottom:22px"><span>⚠️</span><span><b>Modo demonstração.</b> Quando o Mercado Pago estiver conectado, o pagamento será cobrado aqui e o pedido aparece automaticamente no painel da Falange.</span></div>
+ <div class="cta2"><a class="btn b-red" href="#loja">Continuar comprando</a><a class="btn b-ghost" href="${wa}">Falar no WhatsApp</a><a class="btn b-ghost" href="#meus-pedidos">Meus pedidos</a></div></div>`;
+}
+function pagePedidos(){
+ const ps=store.get('falangePedidos',[]);
+ vIn.innerHTML=`<nav class="crumb"><a href="#topo">Início</a><span>/</span><span>Meus pedidos</span></nav><h1 class="big" style="margin-bottom:24px">Meus pedidos</h1>
+ <div class="olist" style="max-width:760px">${ps.length?ps.map(o=>`<div class="o">${pedidoBox(o)}</div>`).join(''):'<p class="empty2" style="text-align:left;padding:20px 0">Você ainda não fez pedidos neste navegador. <a class="link" href="#loja">Ver produtos</a></p>'}</div>`;
+}
+function pagePoliticas(){
+ vIn.innerHTML=`<nav class="crumb"><a href="#topo">Início</a><span>/</span><span>Políticas</span></nav><div class="pol"><h1 class="big">Políticas da loja</h1>
+ <h2 id="frete">Frete e prazos</h2><p>O frete é calculado pela região do CEP de entrega. Compras acima de ${brl(FRETE_GRATIS_ACIMA)} têm frete grátis.</p>
+ <table><thead><tr><th>Região</th><th>Prazo</th><th class="n">Valor</th></tr></thead><tbody>${FRETE.map(r=>`<tr><td>${r.nome} <small style="color:var(--mut)">(${r.ufs.join(', ')})</small></td><td>${r.prazo}</td><td class="n">${brl(r.valor)}</td></tr>`).join('')}</tbody></table>
+ <h2 id="trocas">Trocas e devoluções</h2><p>Você pode pedir troca ou devolução em até 7 dias após o recebimento, com o produto sem uso e com etiqueta. Fale com a gente pelo WhatsApp (11) 93624-5413 ou pelo e-mail atendimento@falangetricolor.com.br.</p>
+ <h2 id="privacidade">Privacidade</h2><p>Usamos seus dados apenas para processar e entregar seu pedido e para falar com você sobre ele. Os dados do cartão são processados pelo Mercado Pago e não ficam guardados no site da Falange.</p></div>`;
+}
+
+/* ---- ligações com o resto do site ---- */
+window.__loja={addCart,openCart,byH};
+updCount();drawCart();route();
+}
+
 }
 </script>
 </body>
