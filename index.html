@@ -65,16 +65,12 @@ header.sh{top:0;background:rgba(7,7,8,.82);backdrop-filter:blur(14px) saturate(1
 .mq.a{top:12%;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.28)}
 .mq.b{bottom:4%;color:rgba(0,0,0,.16)}
 .mq span{margin-right:.5em}.mq i{font-style:normal;color:var(--gold);-webkit-text-stroke:0;margin-right:.5em;opacity:.7}
-/* palco circular com o mascote (estilo escudo da Falange) */
-.pin{--D:min(62svh,33vw)}
-.ring{position:absolute;left:50%;top:53%;width:var(--D);height:var(--D);translate:-50% -50%;border-radius:50%}
-.ring::before{content:"";position:absolute;inset:calc(var(--D)*-.085);border-radius:50%;background:#fff;box-shadow:0 0 0 calc(var(--D)*.012) var(--gold),0 40px 90px -20px rgba(30,0,0,.7)}
-.ring::after{content:"";position:absolute;inset:calc(var(--D)*-.02);border-radius:50%;border:calc(var(--D)*.035) solid #D00000}
-#frames{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;z-index:1}
-.ringtxt{position:absolute;inset:calc(var(--D)*-.085);z-index:2;animation:spin 60s linear infinite;pointer-events:none}
-.ringtxt text{font:400 18px Anton,sans-serif;letter-spacing:.32em;fill:#D00000;text-transform:uppercase}
-.ringtxt .st{fill:var(--gold)}
-@keyframes spin{to{rotate:360deg}}
+/* boneco solto no centro, recortado do vídeo em croma */
+.pin{--MH:min(76svh,760px)}
+.masc3{position:absolute;left:50%;bottom:0;height:var(--MH);aspect-ratio:583/780;translate:-50% 0;transform-origin:50% 100%;will-change:transform}
+.masc3::before{content:"";position:absolute;left:-30%;right:-30%;top:5%;bottom:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,199,44,.12) 45%,transparent 72%);pointer-events:none}
+.masc3::after{content:"";position:absolute;left:8%;right:8%;bottom:-2%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,0,0,.6),transparent);pointer-events:none}
+#frames{position:absolute;inset:0;width:100%;height:100%;z-index:1;filter:drop-shadow(0 18px 30px rgba(40,0,0,.45))}
 /* fotos dos títulos, coluna da direita */
 .cards{position:absolute;right:clamp(16px,4vw,64px);top:53%;translate:0 -50%;width:min(320px,21vw);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card2{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);opacity:0;will-change:transform,opacity;padding:0;cursor:pointer}
@@ -106,11 +102,10 @@ header.sh{top:0;background:rgba(7,7,8,.82);backdrop-filter:blur(14px) saturate(1
 @keyframes wheel{to{transform:translateY(12px);opacity:0}}
 @media(max-width:900px){
  .seq{height:480vh}
- .pin{--D:min(70vw,36svh)}
- .ring{top:calc(80px + var(--D)*.1);translate:-50% 0}
- .cards{left:16px;right:16px;width:auto;top:calc(92px + var(--D)*1.2);translate:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .pin{--MH:min(52svh,118vw)}
+ .cards{left:16px;right:16px;width:auto;top:84px;translate:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
  .card2{aspect-ratio:1;border-radius:10px}
- .cap{left:16px;right:16px;width:auto;top:calc(104px + var(--D)*1.2 + 23vw);translate:none}
+ .cap{left:16px;right:16px;width:auto;top:calc(96px + 23vw);translate:none}
  .cap h1,.cap h2{font-size:clamp(38px,11vw,56px)}
  .cap p{font-size:15px}.cap .yrs span{font-size:13px;padding:4px 10px}
  .cap .cta .btn{flex:1;padding:0 14px}
@@ -358,9 +353,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px);color:#
  <section class="seq" id="hero" aria-label="Falange Tricolor 1990">
   <div class="pin">
    <div class="grain"></div><div class="rg1"></div><div class="rg2"></div>
-   <div class="ring"><canvas id="frames" aria-label="Mascote da Falange andando"></canvas>
-    <svg class="ringtxt" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="rp" d="M200,200 m-183,0 a183,183 0 1,1 366,0 a183,183 0 1,1 -366,0"/></defs><text><textPath href="#rp" textLength="1140" lengthAdjust="spacing">Falange <tspan class="st">★</tspan> Tricolor <tspan class="st">★</tspan> Desde 1990 <tspan class="st">★</tspan> Eterna tradição <tspan class="st">★</tspan></textPath></text></svg>
-   </div>
+   <div class="masc3" id="masc3"><canvas id="frames" aria-label="Mascote da Falange andando"></canvas></div>
    <div class="cards" id="cards"></div>
    <div class="cap" data-s="0"><p class="k">Desde 1990</p><h1><span class="o">Falange</span>Tricolor</h1><p>O mundo conquistado pela eterna tradição.</p></div>
    <div class="cap" data-s="1"><p class="k">O São Paulo é</p><h2><em>Tri</em> mundial</h2><div class="yrs"><span>1992</span><span>1993</span><span>2005</span></div></div>
@@ -625,7 +618,7 @@ $('#sBtn').addEventListener('click',()=>{$('#loja').scrollIntoView();setTimeout(
 /* HERO: mascote andando por cima das fotos dos títulos */
 {
 const N=94,cv=$('#frames'),g=cv.getContext('2d'),sec=$('#hero');
-const src=i=>'frames/'+String(i+1).padStart(3,'0')+'.webp';
+const src=i=>'boneco/'+String(i+1).padStart(3,'0')+'.webp';
 const FOTOS=[['fotos/titulos/titulo-1.webp','Festa tricolor'],['fotos/titulos/titulo-2.webp','Taça na mão'],['fotos/titulos/titulo-3.webp','Chuva de papel'],['fotos/titulos/titulo-4.webp','Levantando a taça']];
 $('#cards').innerHTML=FOTOS.map(([f,l],i)=>`<button class="card2" data-go="${i+1}" aria-label="Ir para a etapa ${i+2}"><img src="${f}" alt="" loading="eager"></button>`).join('');
 const caps=[...document.querySelectorAll('.cap')],cards=[...document.querySelectorAll('.card2')],S=caps.length;
@@ -635,12 +628,7 @@ const imgs=new Array(N);let cur=-1,want=0,W=0,H=0;
 const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);g.imageSmoothingQuality='high';cur=-1;paint()};
 const nearest=i=>{for(let k=0;k<N;k++){if(imgs[i-k]&&imgs[i-k].ok)return imgs[i-k];if(imgs[i+k]&&imgs[i+k].ok)return imgs[i+k]}return null};
 function paint(){const im=nearest(want);if(!im||(cur===want&&im.idx===want))return;cur=im.idx===want?want:-1;
- const D=W,iw=im.naturalWidth,ih=im.naturalHeight,k=.9,s=D*k/ih,dw=iw*s,dh=ih*s;
- g.clearRect(0,0,D,D);g.save();g.beginPath();g.arc(D/2,D/2,D/2,0,7);g.clip();
- g.fillStyle='#eef0ec';g.fillRect(0,0,D,D);
- g.drawImage(im,(D-dw)/2,D-dh,dw,dh);
- const v=g.createRadialGradient(D/2,D/2,D*.43,D/2,D/2,D*.5);v.addColorStop(0,'rgba(255,255,255,0)');v.addColorStop(1,'rgba(255,255,255,.8)');
- g.fillStyle=v;g.fillRect(0,0,D,D);g.restore()}
+ g.clearRect(0,0,W,H);g.drawImage(im,0,0,W,H)}
 const load=i=>new Promise(r=>{if(imgs[i])return r();const im=new Image();im.decoding='async';im.idx=i;im.onload=()=>{im.ok=true;if(Math.abs(i-want)<4){cur=-1;paint()}r()};im.onerror=r;im.src=src(i);imgs[i]=im});
 (async()=>{await load(0);paint();const order=[];for(let st=16;st>=1;st=st>>1)for(let i=0;i<N;i+=st)if(!order.includes(i))order.push(i);for(const i of order)await load(i)})();
 new ResizeObserver(fit).observe(cv);fit();
@@ -648,11 +636,12 @@ const clamp=v=>Math.max(0,Math.min(1,v));
 const tot=()=>sec.offsetHeight-innerHeight;
 const goStage=i=>scrollTo({top:sec.offsetTop+tot()*((i+.5)/S)*.92,behavior:'smooth'});
 sec.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goStage(+b.dataset.go)});
-const bar=$('#bar'),fade=$('#fade'),hint=$('#hint');
+const masc=$('#masc3'),bar=$('#bar'),fade=$('#fade'),hint=$('#hint');
 let raf=0;
 function frame(){raf=0;
  const r=sec.getBoundingClientRect(),p=clamp(-r.top/tot()),q=clamp(p/.92);
- want=Math.min(N-1,Math.round(q*(N-1)));paint();
+ want=Math.round(q*(N-1)*2)%N;paint();
+ masc.style.transform=`scale(${.82+q*.26})`;
  const stage=Math.min(S-1,Math.floor(q*S*.9999));
  caps.forEach((c,i)=>{const mid=(i+.5)/S,o=clamp((.4/S-Math.abs(q-mid))/(.1/S))*(i===S-1&&q>mid?1:1);const op=(i===0&&q<.05)||(i===S-1&&q>(i+.5)/S)?1:o;c.style.opacity=op;c.style.transform=`translateY(${(1-op)*30}px)`;c.classList.toggle('on',op>.5)});
  cards.forEach((c,i)=>{const st=(i+1)/S-.12,l=clamp((q-st)/.14),fr=i%2===0;const tx=(1-l)*(fr?60:-60),par=(q-.6)*(fr?-30:30),sc=.82+l*.18;
