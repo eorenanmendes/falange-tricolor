@@ -66,7 +66,7 @@ header.sh{top:0;background:rgba(7,7,8,.82);backdrop-filter:blur(14px) saturate(1
 .mq.b{bottom:4%;color:rgba(0,0,0,.16)}
 .mq span{margin-right:.5em}.mq i{font-style:normal;color:var(--gold);-webkit-text-stroke:0;margin-right:.5em;opacity:.7}
 /* fotos dos títulos */
-.cards{position:absolute;left:50%;top:15%;translate:-50% 0;width:min(1240px,92vw);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.cards{position:absolute;left:50%;top:16%;translate:-50% 0;width:min(860px,66vw);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
 .card2{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);opacity:0;will-change:transform,opacity;padding:0;cursor:pointer}
 .card2 img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
 .card2:hover img{transform:scale(1.07)}
@@ -101,9 +101,9 @@ header.sh{top:0;background:rgba(7,7,8,.82);backdrop-filter:blur(14px) saturate(1
 @keyframes wheel{to{transform:translateY(12px);opacity:0}}
 @media(max-width:820px){
  .seq{height:480vh}
- .cards{top:88px;width:calc(100vw - 32px);grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .cards{top:90px;width:calc(100vw - 96px);grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
  .card2{aspect-ratio:3/4;border-radius:12px}.card2 b{display:none}
- .cap{left:16px;right:16px;top:212px;bottom:auto;max-width:none}
+ .cap{left:16px;right:16px;top:196px;bottom:auto;max-width:none}
  .cap.r{left:16px;right:16px;text-align:left}.cap.r .k,.cap.r .yrs{justify-content:flex-start}
  .cap h1,.cap h2{font-size:clamp(40px,11.5vw,58px)}
  .cap .yrs span{font-size:13px;padding:4px 10px}
@@ -115,6 +115,13 @@ header.sh{top:0;background:rgba(7,7,8,.82);backdrop-filter:blur(14px) saturate(1
 }
 header{background:rgba(7,7,8,.82);backdrop-filter:blur(14px) saturate(1.4)}
 
+
+/* faixa depois do hero: Falange 1990 gigante */
+.bridge{position:relative;overflow:hidden;background:linear-gradient(180deg,#4d0000 0%,#2a0102 45%,#070708 100%);padding:clamp(40px,6vw,80px) 0 clamp(20px,3vw,40px)}
+.bridge .grain{opacity:.25}
+.bridge p{position:relative;margin:0;text-align:center;white-space:nowrap;font:400 clamp(70px,16vw,250px)/.92 Anton,Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.5);will-change:transform}
+.bridge p.b2{color:rgba(225,6,0,.9);-webkit-text-stroke:0;margin-top:.02em}
+.bridge small{position:relative;display:block;text-align:center;margin-top:18px;font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#ffd8d1}
 /* faixa corrida */
 .band{background:var(--red);overflow:hidden;transform:rotate(-1.6deg);margin:-14px -2vw 0;position:relative;z-index:2;box-shadow:0 20px 60px -20px rgba(225,6,0,.6)}
 .band div{display:inline-flex;gap:40px;white-space:nowrap;padding:16px 0;animation:tk 26s linear infinite;font:400 clamp(24px,3vw,38px)/1 Anton,sans-serif;text-transform:uppercase}
@@ -348,8 +355,6 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px);color:#
  <section class="seq" id="hero" aria-label="Falange Tricolor 1990">
   <div class="pin">
    <div class="grain"></div><div class="rg1"></div><div class="rg2"></div>
-   <div class="mq a" id="mqA" aria-hidden="true"></div>
-   <div class="mq b" id="mqB" aria-hidden="true"></div>
    <div class="cards" id="cards"></div>
    <div class="floor"></div>
    <canvas id="frames" aria-label="Mascote da Falange andando"></canvas>
@@ -363,6 +368,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px);color:#
    <div class="fade" id="fade"></div>
   </div>
  </section>
+ <section class="bridge" aria-hidden="true"><div class="grain"></div><p id="br1">Falange 1990</p><p class="b2" id="br2">Tricolor</p><small>O mundo conquistado pela eterna tradição</small></section>
 
 
  <section class="sec">
@@ -618,8 +624,6 @@ const N=94,cv=$('#frames'),g=cv.getContext('2d'),sec=$('#hero');
 const src=i=>'mascote/'+String(i+1).padStart(3,'0')+'.webp';
 const FOTOS=[['fotos/titulos/titulo-1.webp','Festa tricolor'],['fotos/titulos/titulo-2.webp','Taça na mão'],['fotos/titulos/titulo-3.webp','Chuva de papel'],['fotos/titulos/titulo-4.webp','Levantando a taça']];
 $('#cards').innerHTML=FOTOS.map(([f,l],i)=>`<button class="card2" data-go="${i+1}" aria-label="Ir para a etapa ${i+2}"><img src="${f}" alt="" loading="eager"></button>`).join('');
-const mqA='Falange Tricolor <i>★</i> Desde 1990 <i>★</i> Eterna tradição <i>★</i> ',mqB='Tri Mundial <i>★</i> Tri Libertadores <i>★</i> Hexa Brasileiro <i>★</i> ';
-$('#mqA').innerHTML=`<span>${mqA.repeat(4)}</span>`;$('#mqB').innerHTML=`<span>${mqB.repeat(4)}</span>`;
 const caps=[...document.querySelectorAll('.cap')],cards=[...document.querySelectorAll('.card2')],S=caps.length;
 $('#dots').innerHTML=caps.map((_,i)=>`<button aria-label="Etapa ${i+1}" data-go="${i}"></button>`).join('');
 const dots=[...document.querySelectorAll('#dots button')];
@@ -638,7 +642,7 @@ const clamp=v=>Math.max(0,Math.min(1,v));
 const tot=()=>sec.offsetHeight-innerHeight;
 const goStage=i=>scrollTo({top:sec.offsetTop+tot()*((i+.5)/S)*.92,behavior:'smooth'});
 sec.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goStage(+b.dataset.go)});
-const mA=$('#mqA'),mB=$('#mqB'),bar=$('#bar'),fade=$('#fade'),hint=$('#hint');
+const bar=$('#bar'),fade=$('#fade'),hint=$('#hint');
 let raf=0;
 function frame(){raf=0;
  const r=sec.getBoundingClientRect(),p=clamp(-r.top/tot()),q=clamp(p/.92);
@@ -648,12 +652,16 @@ function frame(){raf=0;
  cards.forEach((c,i)=>{const st=(i+1)/S-.12,l=clamp((q-st)/.14),fr=i%2===0;const tx=(1-l)*(fr?60:-60),par=(q-.6)*(fr?-30:30),sc=.82+l*.18;
   c.style.opacity=reduce?1:.04+l*.96;c.style.transform=reduce?'':`translate(${tx}px,${par}px) scale(${sc})`;c.classList.toggle('act',i+1===stage)});
  dots.forEach((d,i)=>d.classList.toggle('on',i===stage));
- mA.style.transform=`translateX(${-q*45}%)`;mB.style.transform=`translateX(${-45+q*45}%)`;
- bar.style.width=(q*100)+'%';fade.style.opacity=clamp((p-.94)/.06);hint.style.opacity=clamp(1-p*14);
+ bar.style.width=(q*100)+'%';fade.style.opacity=0;hint.style.opacity=clamp(1-p*14);
 }
 const onS=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);frame();
 }
+
+/* faixa Falange 1990: desliza um pouco com a rolagem */
+{const b1=$('#br1'),b2=$('#br2'),br=document.querySelector('.bridge');let rq=0;
+const mv=()=>{rq=0;const r=br.getBoundingClientRect(),k=(r.top+r.height/2-innerHeight/2)/innerHeight;b1.style.transform=`translateX(${k*-8}%)`;b2.style.transform=`translateX(${k*8}%)`};
+addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(mv)},{passive:true});mv();}
 
 /* categorias */
 $('#cats').innerHTML=CAT_IMG.map(([c,f])=>`<button class="cat" data-cat="${c}"><img loading="lazy" src="${img(f,700)}" alt=""><em>→</em><span>${nomeCat(c)}<small>${count(c)} produtos</small></span></button>`).join('');
