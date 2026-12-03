@@ -94,7 +94,7 @@ header.sh{top:0;background:rgba(7,7,8,.82);backdrop-filter:blur(14px) saturate(1
 .cap.r .cta{justify-content:flex-end}
 .cap .b-gold{background:var(--gold);color:#3a0000}.cap .b-gold:hover{background:#ffd75c}
 /* barra e pontos */
-.hud{position:absolute;left:clamp(16px,4vw,64px);right:clamp(16px,4vw,64px);bottom:20px;display:flex;align-items:center;gap:14px}
+.hud{position:absolute;left:clamp(16px,4vw,64px);right:clamp(16px,4vw,64px);bottom:20px;display:flex;align-items:center;justify-content:flex-end;gap:14px}
 .hud .tr{flex:1;height:3px;border-radius:3px;background:rgba(0,0,0,.25);overflow:hidden}.hud .tr i{display:block;height:100%;width:0;background:var(--gold)}
 .dots{display:flex;gap:8px}.dots button{height:8px;width:8px;border-radius:8px;border:0;background:rgba(255,255,255,.45);cursor:pointer;transition:.3s;padding:0}
 .dots button.on{width:30px;background:var(--gold)}
@@ -402,8 +402,8 @@ body.v-loja .view{display:block}
 .empty2{padding:60px 10px;text-align:center;color:var(--mut)}
 .cnt{position:absolute;top:3px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font:700 11px/18px Inter,sans-serif;text-align:center}
 .cnt:empty{display:none}
-.toast{position:fixed;left:50%;bottom:24px;translate:-50% 140%;z-index:70;background:#fff;color:#000;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 10px 40px rgba(0,0,0,.5);transition:translate .35s cubic-bezier(.2,.8,.2,1.2)}
-.toast.on{translate:-50% 0}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 140%;z-index:70;background:#fff;color:#000;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 10px 40px rgba(0,0,0,.5);transition:translate .35s cubic-bezier(.2,.8,.2,1.2),visibility .35s;visibility:hidden;translate:-50% 250%}
+.toast.on{translate:-50% 0;visibility:visible}
 /* checkout */
 .ckw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
 .steps{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
@@ -495,7 +495,7 @@ body.v-loja .view{display:block}
    <div class="cap r" data-s="3"><p class="k">Campeonato Brasileiro</p><h2><em>Hexa</em> campeão</h2><div class="yrs"><span>1977</span><span>1986</span><span>1991</span><span>2006</span><span>2007</span><span>2008</span></div></div>
    <div class="cap" data-s="4"><p class="k">Black Friday</p><h2>Tradição se <em>conquista</em></h2><p>Vista a Falange com até 60% off em toda a loja oficial.</p><div class="cta"><a class="btn b-gold" href="#ofertas">Ver Black Friday</a><a class="btn b-ghost" href="#loja">Toda a loja</a></div></div>
    <div class="hint" id="hint"><i></i>Role a página</div>
-   <div class="hud"><div class="tr"><i id="bar"></i></div><div class="dots" id="dots"></div></div>
+   <div class="hud"><div class="dots" id="dots"></div></div>
    <div class="fade" id="fade"></div>
   </div>
  </section>
@@ -779,7 +779,7 @@ const clamp=v=>Math.max(0,Math.min(1,v));
 const tot=()=>sec.offsetHeight-innerHeight;
 const goStage=i=>scrollTo({top:sec.offsetTop+tot()*((i+.5)/S)*.92,behavior:'smooth'});
 sec.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goStage(+b.dataset.go)});
-const masc=$('#masc3'),bar=$('#bar'),fade=$('#fade'),hint=$('#hint');
+const masc=$('#masc3'),fade=$('#fade'),hint=$('#hint');
 let raf=0;
 function frame(){raf=0;
  const r=sec.getBoundingClientRect(),p=clamp(-r.top/tot()),q=clamp(p/.92);
@@ -790,7 +790,7 @@ function frame(){raf=0;
  cards.forEach((c,i)=>{const st=(i+1)/S-.12,l=clamp((q-st)/.14),fr=i%2===0;const tx=(1-l)*(fr?60:-60),par=(q-.6)*(fr?-30:30),sc=.82+l*.18;
   c.style.opacity=reduce?1:.04+l*.96;c.style.transform=reduce?'':`translate(${tx}px,${par}px) scale(${sc})`;c.classList.toggle('act',i+1===stage)});
  dots.forEach((d,i)=>d.classList.toggle('on',i===stage));
- bar.style.width=(q*100)+'%';fade.style.opacity=0;hint.style.opacity=clamp(1-p*14);
+ fade.style.opacity=0;hint.style.opacity=clamp(1-p*14);
 }
 const onS=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);frame();
