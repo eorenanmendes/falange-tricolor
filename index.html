@@ -831,7 +831,7 @@ $('#sBtn').addEventListener('click',()=>{$('#loja').scrollIntoView();setTimeout(
 {
 const N=94,cv=$('#frames'),g=cv.getContext('2d'),sec=$('#hero');
 const src=i=>'boneco/'+String(i+1).padStart(3,'0')+'.webp';
-const FOTOS=[['fotos/titulos/titulo-1.webp','Festa tricolor'],['fotos/titulos/titulo-2.webp','Taça na mão'],['fotos/titulos/titulo-3.webp','Chuva de papel'],['fotos/titulos/titulo-4.webp','Levantando a taça']];
+const FOTOS=[['fotos/titulos/titulo-1.webp?v=2','Festa tricolor'],['fotos/titulos/titulo-2.webp','Taça na mão'],['fotos/titulos/titulo-3.webp?v=2','Chuva de papel'],['fotos/titulos/titulo-4.webp','Levantando a taça']];
 $('#cards').innerHTML=FOTOS.map(([f,l],i)=>`<button class="card2" data-go="${i+1}" aria-label="Ir para a etapa ${i+2}"><img src="${f}" alt="" loading="eager"></button>`).join('');
 const caps=[...document.querySelectorAll('.cap')],cards=[...document.querySelectorAll('.card2')],S=caps.length;
 $('#dots').innerHTML=caps.map((_,i)=>`<button aria-label="Etapa ${i+1}" data-go="${i}"></button>`).join('');
