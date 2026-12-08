@@ -804,7 +804,7 @@ const img=(f,w)=>/^(data:|https?:)/.test(f)?f:CDN+encodeURI(f)+'?width='+w;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* alterações feitas no painel da Falange (hoje no navegador; com o Supabase vira a tabela "produtos") */
 const ADM=(()=>{try{return JSON.parse(localStorage.getItem('falangeProdutosAdmin')||'{}')}catch(e){return{}}})();
-const P=[...RAW.split('\n').map(l=>{const[n,c,p,o,f,h,s,f2]=l.split('~');return{n,c,pr:+p,old:+o,f,f2,h,sizes:s?s.split('/').map(x=>({n:x.replace('!',''),ok:!x.startsWith('!')})):[]}}),...(ADM.novos||[])]
+const P=[...(ADM.novos||[]),...RAW.split('\n').map(l=>{const[n,c,p,o,f,h,s,f2]=l.split('~');return{n,c,pr:+p,old:+o,f,f2,h,sizes:s?s.split('/').map(x=>({n:x.replace('!',''),ok:!x.startsWith('!')})):[]}})]
  .map(b=>({...b,...((ADM.edit||{})[b.h]||{})})).filter(b=>!b.oculto)
  .map((b,i)=>{const pr=+b.pr,old=+b.old>pr?+b.old:0,sizes=b.sizes||[];
  return{i,n:b.n,c:b.c,pr,old,off:old?Math.round((1-pr/old)*100):0,f:b.f,f2:b.f2||'',h:b.h,sizes,mv:MAIS.includes(b.h),out:sizes.length>0&&sizes.every(z=>!z.ok)};
