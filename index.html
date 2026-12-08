@@ -663,7 +663,7 @@ body.v-loja .view{display:block}
 <footer>
  <div class="wrap ft">
   <div class="lg">
-   <img src="https://cdn.shopify.com/s/files/1/0571/7753/8647/files/Design-sem-nome-2023-05-03T120930.222.png?width=200" alt="Escudo Falange Tricolor">
+   <img id="ftLogo" src="https://cdn.shopify.com/s/files/1/0571/7753/8647/files/Design-sem-nome-2023-05-03T120930.222.png?width=200" alt="Escudo Falange Tricolor">
    <p style="margin:0;max-width:30ch">Torcida Falange Tricolor 1990. O mundo conquistado pela tradição.</p>
    <div class="soc">
     <a href="https://www.instagram.com/falangetricolor1990oficial/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 3.8c2.7 0 3 0 4 .1 2.7.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.6-1.3 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.3-3.9 4-4 1-.1 1.3-.1 4-.1zM12 2C9.3 2 8.9 2 7.9 2.1 4.2 2.2 2.2 4.2 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.1 3.7 2.1 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.7-.1 5.7-2.1 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.1-3.7-2.1-5.7-5.8-5.8C15.1 2 14.7 2 12 2z"/></svg></a>
@@ -800,12 +800,14 @@ const nomeCat=c=>c==='Souvenirs'?'Acessórios':c;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const img=(f,w)=>CDN+encodeURI(f)+'?width='+w;
+const img=(f,w)=>/^(data:|https?:)/.test(f)?f:CDN+encodeURI(f)+'?width='+w;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const P=RAW.split('\n').map((l,i)=>{
- const[n,c,p,o,f,h,s,f2]=l.split('~');const pr=+p,old=+o>pr?+o:0;
- const sizes=s?s.split('/').map(x=>({n:x.replace('!',''),ok:!x.startsWith('!')})):[];
- return{i,n,c,pr,old,off:old?Math.round((1-pr/old)*100):0,f,f2,h,sizes,mv:MAIS.includes(h),out:sizes.length>0&&sizes.every(z=>!z.ok)};
+/* alterações feitas no painel da Falange (hoje no navegador; com o Supabase vira a tabela "produtos") */
+const ADM=(()=>{try{return JSON.parse(localStorage.getItem('falangeProdutosAdmin')||'{}')}catch(e){return{}}})();
+const P=[...RAW.split('\n').map(l=>{const[n,c,p,o,f,h,s,f2]=l.split('~');return{n,c,pr:+p,old:+o,f,f2,h,sizes:s?s.split('/').map(x=>({n:x.replace('!',''),ok:!x.startsWith('!')})):[]}}),...(ADM.novos||[])]
+ .map(b=>({...b,...((ADM.edit||{})[b.h]||{})})).filter(b=>!b.oculto)
+ .map((b,i)=>{const pr=+b.pr,old=+b.old>pr?+b.old:0,sizes=b.sizes||[];
+ return{i,n:b.n,c:b.c,pr,old,off:old?Math.round((1-pr/old)*100):0,f:b.f,f2:b.f2||'',h:b.h,sizes,mv:MAIS.includes(b.h),out:sizes.length>0&&sizes.every(z=>!z.ok)};
 });
 const byId=Object.fromEntries(P.map(p=>[p.i,p]));
 const count=c=>P.filter(p=>p.c===c).length;
@@ -938,7 +940,8 @@ $('#mImg').addEventListener('scroll',e=>{const i=Math.round(e.target.scrollLeft/
 /* popup black friday: aparece 1x por visita */
 const bf=$('#bf');let seen=false;try{seen=sessionStorage.getItem('bfFalange')==='1'}catch(e){}
 const closeBF=()=>{bf.classList.remove('on');lock(false);try{sessionStorage.setItem('bfFalange','1')}catch(e){}};
-if(!seen)setTimeout(()=>{if(!modal.classList.contains('on')){bf.classList.add('on');lock(true);bf.querySelector('[data-bfgo].btn').focus({preventScroll:true})}},1400);
+const CFGbf=(()=>{try{return JSON.parse(localStorage.getItem('falangeConfig')||'{}')}catch(e){return{}}})();
+if(!seen&&CFGbf.bf!==false)setTimeout(()=>{if(!modal.classList.contains('on')){bf.classList.add('on');lock(true);bf.querySelector('[data-bfgo].btn').focus({preventScroll:true})}},1400);
 bf.addEventListener('click',e=>{if(e.target.closest('[data-bfx]')){closeBF();return}if(e.target.closest('[data-bfgo]'))closeBF()});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(bf.classList.contains('on'))closeBF();else if(modal.classList.contains('on'))closeQ()});
 
@@ -954,12 +957,15 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 $('#nf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ne').value.trim(),o=$('#nm');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){o.textContent='Digite um e-mail válido.';return}
  o.textContent='Inscrição feita! Você vai receber as novidades da Falange.';e.target.reset()});
+/* acesso discreto ao painel: 5 toques seguidos no escudo do rodapé */
+{let n=0,tm=0;const lg=$('#ftLogo');if(lg)lg.addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,1500);if(n>=5){n=0;location.href='painel/'}})}
 /* ================= LOJA PRÓPRIA: produto, carrinho, checkout ================= */
 {
 /* ---- CONFIGURAÇÃO (ajustar com a Falange) ---- */
-const PARCELAS_MAX=6;            // parcelas no cartão
-const FRETE_GRATIS_ACIMA=299;    // R$ (provisório)
-const FRETE=[                    // valores e prazos provisórios, por região
+const CFG=(()=>{try{return JSON.parse(localStorage.getItem('falangeConfig')||'{}')}catch(e){return{}}})(); // ajustes feitos no painel
+const PARCELAS_MAX=CFG.parcelas||6;            // parcelas no cartão
+const FRETE_GRATIS_ACIMA=CFG.freteGratis??299;    // R$ (provisório)
+const FRETE=CFG.frete||[                    // valores e prazos provisórios, por região
  {id:'sp',nome:'São Paulo',ufs:['SP'],valor:15.9,prazo:'2 a 4 dias úteis'},
  {id:'se',nome:'Sudeste',ufs:['RJ','MG','ES'],valor:22.9,prazo:'4 a 7 dias úteis'},
  {id:'sul',nome:'Sul',ufs:['PR','SC','RS'],valor:27.9,prazo:'5 a 8 dias úteis'},
@@ -970,6 +976,7 @@ const SOCIO=[
  {i:'s1',h:'socio-anual',n:'Sócio-Falange Anual (Sede)',c:'Sócio',pr:130,old:0,f:'',sizes:[{n:'PP',ok:true},{n:'P',ok:true},{n:'M',ok:true},{n:'G',ok:true},{n:'GG',ok:true},{n:'XG',ok:true}],socio:'Regata + carteirinha e 10% off em material. O tamanho é o da regata.'},
  {i:'s2',h:'socio-semestral',n:'Sócio-Falange Semestral',c:'Sócio',pr:80,old:0,f:'',sizes:[],socio:'Carteirinha e 5% off em material.'},
  {i:'s3',h:'socio-sub-sede',n:'Sócio-Falange Sub-sede',c:'Sócio',pr:100,old:0,f:'',sizes:[],socio:'Para quem é associado por uma sub-sede da Falange.'}];
+SOCIO.forEach(s=>{const c=(CFG.planos||{})[s.h];if(c&&c.pr)s.pr=+c.pr});
 const ALL=[...P,...SOCIO];const byH=Object.fromEntries(ALL.map(p=>[p.h,p]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -1141,7 +1148,7 @@ function finalizar(pg){
  const num='FT'+Date.now().toString().slice(-7);
  const pedido={num,data:new Date().toISOString(),status:'Aguardando pagamento (demonstração)',itens:cart.map(it=>({h:it.h,n:byH[it.h].n,s:it.s,q:it.q,pr:byH[it.h].pr,socio:!!byH[it.h].socio})),subtotal:sub,desconto:dsc,frete:fr.valor,regiao:fr.nome,prazo:fr.prazo,total:tot,
   cliente:{nome:d.nome,email:d.email,tel:d.tel,cpf:d.cpf},entrega:{cep:d.cep,rua:d.rua,num:d.num,comp:d.comp,bairro:d.bairro,cidade:d.cidade,uf:d.uf},pagamento:{metodo:'Cartão de crédito',...pg}};
- const ps=store.get('falangePedidos',[]);ps.unshift(pedido);store.set('falangePedidos',ps.slice(0,30));
+ const ps=store.get('falangePedidos',[]);ps.unshift(pedido);store.set('falangePedidos',ps.slice(0,300));
  try{window.__socio&&window.__socio.onPedido(pedido)}catch(e){}
  cart=[];saveCart();ck={step:1,d:{nome:d.nome,email:d.email,tel:d.tel,cpf:d.cpf}};store.set('falangeCk',ck);
  location.hash='pedido-'+num;
@@ -1149,7 +1156,7 @@ function finalizar(pg){
 const pedidoBox=o=>`<div class="oh"><b>Pedido ${esc(o.num)}</b><span class="tag2">${esc(o.status)}</span></div><div style="font-size:13px;color:var(--mut)">${new Date(o.data).toLocaleString('pt-BR')}</div>
  ${o.itens.map(i=>`<div class="row"><span>${i.q}× ${esc(i.n)}${i.s?' ('+esc(i.s)+')':''}</span><b>${brl(i.pr*i.q)}</b></div>`).join('')}
  ${o.desconto?`<div class="row" style="color:#7fe08f"><span>Desconto sócio</span><b style="color:#7fe08f">− ${brl(o.desconto)}</b></div>`:''}<div class="row"><span>Frete (${esc(o.regiao)})</span><b>${o.frete?brl(o.frete):'Grátis'}</b></div><div class="row tot"><span>Total</span><b>${brl(o.total)}</b></div>
- <div class="row" style="display:block;font-size:13px">${esc(o.pagamento.bandeira)} final ${esc(o.pagamento.final)} · ${o.pagamento.parcelas}x de ${brl(o.total/o.pagamento.parcelas)}<br>Entrega: ${esc(o.entrega.rua)}, ${esc(o.entrega.num)} · ${esc(o.entrega.cidade)}/${esc(o.entrega.uf)} · ${esc(o.prazo)}</div>`;
+ ${o.rastreio?`<div class="row" style="display:block;font-size:13px">📦 Código de rastreio: <b>${esc(o.rastreio)}</b> · <a class="link" href="https://rastreamento.correios.com.br/app/index.php?objetos=${encodeURIComponent(o.rastreio)}" target="_blank" rel="noopener">Rastrear</a></div>`:''}<div class="row" style="display:block;font-size:13px">${esc(o.pagamento.bandeira)} final ${esc(o.pagamento.final)} · ${o.pagamento.parcelas}x de ${brl(o.total/o.pagamento.parcelas)}<br>Entrega: ${esc(o.entrega.rua)}, ${esc(o.entrega.num)} · ${esc(o.entrega.cidade)}/${esc(o.entrega.uf)} · ${esc(o.prazo)}</div>`;
 function pagePedido(num){
  const o=store.get('falangePedidos',[]).find(x=>x.num===num);
  if(!o){vIn.innerHTML='<p class="empty2">Pedido não encontrado neste navegador. <a class="link" href="#meus-pedidos">Meus pedidos</a></p>';return}
@@ -1185,10 +1192,13 @@ const PLANOS={
  'socio-anual':{nome:'Anual · Sede',meses:12,pct:10,itens:['Regata oficial + carteirinha','10% de desconto em material','Todos os benefícios de sócio']},
  'socio-semestral':{nome:'Semestral',meses:6,pct:5,itens:['Carteirinha','5% de desconto em material','Todos os benefícios de sócio']},
  'socio-sub-sede':{nome:'Sub-sede',meses:12,pct:5,itens:['Carteirinha da sub-sede','5% de desconto em material','Todos os benefícios de sócio']}};
-const EVENTOS=[ // agenda de exemplo: a Falange cadastra os eventos reais no painel
+const CFGs=store.get('falangeConfig',{});Object.entries((CFGs.planos||{})).forEach(([h,c])=>{if(PLANOS[h]){if(c.meses)PLANOS[h].meses=+c.meses;if(c.pct!=null&&c.pct!=='')PLANOS[h].pct=+c.pct}});
+const EVENTOS_EX=[ // agenda de exemplo: a Falange cadastra os eventos reais no painel
  {id:'ev1',tipo:'Caravana',titulo:'Caravana Falange para jogo fora de casa',quando:'Data a confirmar',onde:'Saída da sede da Falange',socio:90,normal:140,vagas:46},
  {id:'ev2',tipo:'Festa',titulo:'Festa de aniversário da Falange',quando:'Data a confirmar',onde:'Sede da Falange',socio:0,normal:40,vagas:120},
  {id:'ev3',tipo:'Encontro',titulo:'Concentração antes do jogo no Morumbis',quando:'Próximo jogo em casa',onde:'Arredores do Morumbis',socio:0,normal:0,vagas:300}];
+const EVENTOS=store.get('falangeEventos',null)||EVENTOS_EX;
+const reservados=id=>Object.values(store.get('falangeContas',{})).reduce((s,c)=>s+((c.reservas||[]).some(r=>r.id===id)?1:0),0);
 const WA='5511936245413';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
@@ -1202,7 +1212,7 @@ const contas=()=>store.get('falangeContas',{});
 const salvar=c=>store.set('falangeContas',c);
 const sessao=()=>store.get('falangeSessao','');
 const user=()=>{const e=sessao();return e?contas()[e]||null:null};
-const ativo=u=>!!(u&&u.socio&&new Date(u.socio.validade)>=hoje());
+const ativo=u=>!!(u&&u.socio&&!u.socio.suspenso&&new Date(u.socio.validade)>=hoje());
 const pct=()=>{const u=user();return ativo(u)?u.socio.pct:0};
 const upd=fn=>{const c=contas(),e=sessao();if(!c[e])return;fn(c[e]);salvar(c)};
 function onPedido(p){
@@ -1250,7 +1260,7 @@ function painel(u){
  const at=ativo(u),s=u.socio,dias=s?Math.ceil((new Date(s.validade)-hoje())/864e5):0,tot=s?Math.max(1,Math.ceil((new Date(s.validade)-new Date(s.inicio))/864e5)):1;
  const tabs=[['inicio','Carteirinha'],['eventos','Caravanas e eventos'],['ingressos','Ingressos'],['pagamentos','Pagamentos'],['dados','Meus dados']];
  let corpo='';
- if(!at){corpo=`<div class="sbox warn"><b>${s?'Seu plano venceu em '+fmtD(s.validade)+'.':'Você ainda não é sócio.'}</b> Assine um plano para liberar a carteirinha digital e os descontos.</div>${planosHTML(u)}`}
+ if(!at){corpo=`<div class="sbox warn"><b>${s&&s.suspenso?'Sua carteirinha está suspensa. Fale com a Falange pelo WhatsApp.':s?'Seu plano venceu em '+fmtD(s.validade)+'.':'Você ainda não é sócio.'}</b> Assine um plano para liberar a carteirinha digital e os descontos.</div>${planosHTML(u)}`}
  else if(secao==='inicio')corpo=`<div class="scard-wrap"><button class="scard" id="scard" aria-label="Virar carteirinha">
    <div class="sface front"><div class="sct"><img src="https://cdn.shopify.com/s/files/1/0571/7753/8647/files/Design-sem-nome-2023-05-03T120930.222.png?width=120" alt=""><div><b>Falange Tricolor</b><small>Sócio-torcedor · desde 1990</small></div><span class="sst">Ativo</span></div>
     <div class="scm"><div class="sph">${u.foto?`<img src="${u.foto}" alt="">`:`<span>${esc(u.nome[0]||'F')}</span>`}</div><div><div class="snm">${esc(u.nome)}</div><div class="sdt"><span>Nº ${esc(s.num)}</span><span>${esc(s.nome)}</span></div></div></div>
@@ -1260,7 +1270,7 @@ function painel(u){
   <div class="sstats"><div><small>Plano</small><b>${esc(s.nome)}</b></div><div><small>Desconto na loja</small><b>${s.pct}%</b></div><div><small>Dias restantes</small><b>${dias}</b></div></div>
   <div class="sbar"><i style="width:${Math.max(3,Math.min(100,dias/tot*100))}%"></i></div>
   <div class="sacts"><a class="btn b-red" href="#loja">Comprar com ${s.pct}% off</a><button class="btn b-ghost" data-assinar="${s.plano}">Renovar plano</button><a class="btn b-ghost" href="https://wa.me/${WA}?text=${encodeURIComponent(`Olá! Sou sócio nº ${s.num} (${u.nome}) e quero entrar no grupo oficial da Falange.`)}">Entrar no grupo oficial</a></div>`;
- else if(secao==='eventos'){const res=u.reservas||[];corpo=`<p class="sx">Agenda de exemplo: a Falange cadastra as caravanas e eventos reais pelo painel.</p><div class="sevs">${EVENTOS.map(e=>{const r=res.find(x=>x.id===e.id);return `<div class="sev"><span class="tag2">${esc(e.tipo)}</span><h3>${esc(e.titulo)}</h3><p>${esc(e.quando)} · ${esc(e.onde)}</p><div class="row"><span>Sócio</span><b>${e.socio?brl(e.socio):'Grátis'}</b></div><div class="row"><span>Não sócio</span><b>${e.normal?brl(e.normal):'Grátis'}</b></div><div class="row"><span>Vagas</span><b>${e.vagas-(r?1:0)}</b></div>${r?`<div class="sok">✓ Vaga reservada · código ${esc(r.cod)}</div><button class="btn b-ghost" data-cancel="${e.id}">Cancelar reserva</button>`:`<button class="btn b-red" data-reserva="${e.id}">Reservar minha vaga</button>`}</div>`}).join('')}</div>`}
+ else if(secao==='eventos'){const res=u.reservas||[];corpo=`${EVENTOS===EVENTOS_EX?'<p class="sx">Agenda de exemplo: a Falange cadastra as caravanas e eventos reais pelo painel.</p>':''}<div class="sevs">${EVENTOS.map(e=>{const r=res.find(x=>x.id===e.id);return `<div class="sev"><span class="tag2">${esc(e.tipo)}</span><h3>${esc(e.titulo)}</h3><p>${esc(e.quando)} · ${esc(e.onde)}</p><div class="row"><span>Sócio</span><b>${e.socio?brl(e.socio):'Grátis'}</b></div><div class="row"><span>Não sócio</span><b>${e.normal?brl(e.normal):'Grátis'}</b></div><div class="row"><span>Vagas restantes</span><b>${Math.max(0,e.vagas-reservados(e.id))}</b></div>${r?`<div class="sok">✓ Vaga reservada · código ${esc(r.cod)}</div><button class="btn b-ghost" data-cancel="${e.id}">Cancelar reserva</button>`:e.vagas-reservados(e.id)>0?`<button class="btn b-red" data-reserva="${e.id}">Reservar minha vaga</button>`:'<div class="sok" style="color:var(--mut)">Esgotado</div>'}</div>`}).join('')}</div>`}
  else if(secao==='ingressos')corpo=`<div class="ck" style="max-width:620px"><h2>Ingresso com desconto</h2><p class="sx" style="margin-top:-8px">Peça seu ingresso com desconto de sócio. A Falange confirma pelo WhatsApp.</p><form id="fIng" class="fg" novalidate>
    <div class="f"><label for="ij">Jogo</label><input id="ij" placeholder="Ex.: São Paulo x adversário, data"><span class="er" id="er-ij"></span></div>
    <div class="f h3"><label for="iq">Quantidade</label><select id="iq"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
@@ -1314,7 +1324,7 @@ function bind(v){
   salvar(c);store.set('falangeSessao',em);fotoTmp='';voltar()};
  const fd=v.querySelector('#fDados');if(fd)fd.onsubmit=e=>{e.preventDefault();if(!er('dn',val('dn').split(' ').filter(Boolean).length<2?'Digite nome e sobrenome.':''))return;
   upd(u=>{u.nome=val('dn');u.tel=val('dt');if(fotoTmp)u.foto=fotoTmp});fotoTmp='';secao='inicio';render(v);scrollTo(0,0)};
- v.querySelectorAll('[data-reserva]').forEach(b=>b.onclick=()=>{upd(u=>{(u.reservas=u.reservas||[]).push({id:b.dataset.reserva,cod:'R'+Date.now().toString().slice(-5)})});render(v)});
+ v.querySelectorAll('[data-reserva]').forEach(b=>b.onclick=()=>{upd(u=>{(u.reservas=u.reservas||[]).push({id:b.dataset.reserva,cod:'R'+Date.now().toString().slice(-5),data:hoje().toISOString()})});render(v)});
  v.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{upd(u=>{u.reservas=(u.reservas||[]).filter(r=>r.id!==b.dataset.cancel)});render(v)});
  const fi=v.querySelector('#fIng');if(fi)fi.onsubmit=e=>{e.preventDefault();if(!er('ij',val('ij')?'':'Informe o jogo.'))return;const u=user();
   location.href=`https://wa.me/${WA}?text=${encodeURIComponent(`Olá! Sou sócio nº ${u.socio.num} (${u.nome}). Quero ${val('iq')} ingresso(s) com desconto de sócio para: ${val('ij')} · Setor: ${val('is')}.`)}`};
