@@ -282,7 +282,9 @@ async function telaLogin(msg=''){
  <div class="f"><label for="le">E-mail</label><input id="le" type="email" autocomplete="username" value=""></div>
  <div class="f"><label for="ls">Senha</label><input id="ls" type="password" autocomplete="current-password"></div>
  <div class="er" id="erl">${esc(msg)}</div><button class="btn red full" style="margin-top:10px">Entrar</button>
+ <button type="button" class="btn full" id="fdemo" style="margin-top:10px;background:var(--gold);border-color:var(--gold);color:#000">⚡ Entrar com acesso demo</button>
  <div class="demo"><span>⚠️</span><span><b>Demonstração.</b> Usuário: <b>admin@falange.com.br</b><br>Senha: <b>falange1990</b></span></div></form></div>`;
+ $('#fdemo').onclick=()=>{sessionStorage.setItem('falangeAdminSessao','admin@falange.com.br');iniciar()};
  $('#fl').onsubmit=async e=>{e.preventDefault();const em=$('#le').value.trim().toLowerCase(),a=(await admins()).find(x=>x.email===em);
   if(!a||a.senha!==await hash($('#ls').value)){$('#erl').textContent='E-mail ou senha incorretos.';return}
   sessionStorage.setItem('falangeAdminSessao',em);iniciar()};

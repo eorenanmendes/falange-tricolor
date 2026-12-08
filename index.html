@@ -465,6 +465,7 @@ body.v-loja .view{display:block}
 /* ================= ÁREA DO SÓCIO ================= */
 .sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .slead{color:#c3c3ca;font-size:16px;max-width:46ch;margin:16px 0 20px}
+.sdemo{width:100%;margin-bottom:10px;background:var(--gold);border-color:var(--gold);color:#2a0000}.sdemo:hover{background:#ffd75c}
 .sben{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;color:#e2e2e6;font-size:14.5px}
 .stabs{display:flex;gap:6px;background:#0B0B0C;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:20px}
 .stabs button{flex:1;min-height:42px;border:0;border-radius:999px;background:none;font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:#bbb}
@@ -1244,7 +1245,7 @@ const planosHTML=u=>`<div class="splans">${Object.entries(PLANOS).map(([h,p])=>{
 function entrada(){
  const F=(id,lab,attrs='',cls='')=>`<div class="f ${cls}"><label for="${id}">${lab}</label><input id="${id}" ${attrs}><span class="er" id="er-${id}"></span></div>`;
  return `<div class="sgrid"><div><p class="lbl">Sócio-torcedor</p><h1 class="big">Área do sócio</h1><p class="slead">Sua carteirinha digital, descontos automáticos na loja, caravanas, ingressos e o grupo oficial da Falange, tudo num lugar só.</p>${benef}</div>
- <div class="ck"><div class="stabs"><button aria-pressed="${aba==='entrar'}" data-aba="entrar">Entrar</button><button aria-pressed="${aba==='criar'}" data-aba="criar">Criar conta</button></div>
+ <div class="ck"><button class="btn sdemo" data-demo>⚡ Entrar como torcedor demo</button><p class="sx" style="text-align:center;margin:0 0 18px">Conta de teste já com plano ativo, carteirinha e reserva.</p><div class="stabs"><button aria-pressed="${aba==='entrar'}" data-aba="entrar">Entrar</button><button aria-pressed="${aba==='criar'}" data-aba="criar">Criar conta</button></div>
  ${aba==='entrar'?`<form id="fLogin" class="fg" novalidate>${F('le','E-mail','type="email" autocomplete="email"')}${F('ls','Senha','type="password" autocomplete="current-password"')}<span class="er" id="er-login" style="grid-column:span 6"></span><button class="btn b-red" style="grid-column:span 6">Entrar</button><p class="sx" style="grid-column:span 6">Esqueceu a senha? Fale com a Falange pelo WhatsApp.</p></form>`
  :`<form id="fCad" class="fg" novalidate>
   <div class="f"><label>Foto para a carteirinha</label><label class="sfoto"><input type="file" accept="image/*" id="cfoto" hidden><span id="cfotov">📷</span><span>Escolher foto</span></label></div>
@@ -1309,6 +1310,11 @@ function bind(v){
  const ff=v.querySelector('#cfoto')||v.querySelector('#dfoto');
  if(ff)ff.onchange=async()=>{const f=ff.files[0];if(!f)return;fotoTmp=await fotoReduzida(f);const pv=v.querySelector('#cfotov')||v.querySelector('#dfotov');if(fotoTmp)pv.innerHTML=`<img src="${fotoTmp}" alt="">`};
  const voltar=()=>{let r='';try{r=sessionStorage.getItem('falangeVolta')||'';sessionStorage.removeItem('falangeVolta')}catch(e){}L.drawCart();if(r){location.hash=r}else render(v);scrollTo(0,0)};
+ const dm=v.querySelector('[data-demo]');if(dm)dm.onclick=async()=>{const em='torcedor@demo.falange',c=contas();
+  if(!c[em]){const ini=addMeses(hoje(),-4);c[em]={nome:'João Tricolor',cpf:'529.982.247-25',nasc:'12/05/1990',tel:'(11) 93624-5413',email:em,sede:'Sede (São Paulo)',senha:await hash('demo1990'),foto:'',criado:ini.toISOString(),demo:true,
+   socio:{num:'FT19900001',plano:'socio-anual',nome:PLANOS['socio-anual'].nome,pct:PLANOS['socio-anual'].pct,inicio:ini.toISOString(),validade:addMeses(ini,12).toISOString(),regata:'G'},
+   reservas:EVENTOS[0]?[{id:EVENTOS[0].id,cod:'R19900',data:hoje().toISOString()}]:[],pagamentos:[{data:ini.toISOString(),desc:'Plano '+PLANOS['socio-anual'].nome,valor:L.byH['socio-anual'].pr,pedido:'',status:'Demonstração'}]};salvar(c)}
+  store.set('falangeSessao',em);secao='inicio';L.drawCart();render(v);scrollTo(0,0)};
  const fl=v.querySelector('#fLogin');if(fl)fl.onsubmit=async e=>{e.preventDefault();const em=val('le').toLowerCase(),c=contas()[em];
   if(!c||c.senha!==await hash(val('ls'))){er('login','E-mail ou senha incorretos.');return}store.set('falangeSessao',em);voltar()};
  const fc=v.querySelector('#fCad');if(fc)fc.onsubmit=async e=>{e.preventDefault();let ok=true;const em=val('ce').toLowerCase();
