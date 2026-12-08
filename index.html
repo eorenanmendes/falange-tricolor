@@ -1168,7 +1168,7 @@ function pagePedido(num){
  <div class="cta2"><a class="btn b-red" href="#loja">Continuar comprando</a><a class="btn b-ghost" href="${wa}">Falar no WhatsApp</a><a class="btn b-ghost" href="#meus-pedidos">Meus pedidos</a></div></div>`;
 }
 function pagePedidos(){
- const ps=store.get('falangePedidos',[]);
+ const ps=store.get('falangePedidos',[]).filter(o=>!o.exemplo);
  vIn.innerHTML=`<nav class="crumb"><a href="#topo">Início</a><span>/</span><span>Meus pedidos</span></nav><h1 class="big" style="margin-bottom:24px">Meus pedidos</h1>
  <div class="olist" style="max-width:760px">${ps.length?ps.map(o=>`<div class="o">${pedidoBox(o)}</div>`).join(''):'<p class="empty2" style="text-align:left;padding:20px 0">Você ainda não fez pedidos neste navegador. <a class="link" href="#loja">Ver produtos</a></p>'}</div>`;
 }
