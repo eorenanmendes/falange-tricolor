@@ -1297,7 +1297,7 @@ function painel(u){
  const at=ativo(u),s=u.socio,dias=s?Math.ceil((new Date(s.validade)-hoje())/864e5):0,tot=s?Math.max(1,Math.ceil((new Date(s.validade)-new Date(s.inicio))/864e5)):1;
  const tabs=[['inicio','Carteirinha'],['eventos','Caravanas e eventos'],['ingressos','Ingressos'],['pagamentos','Pagamentos'],['dados','Meus dados']];
  let corpo='';
- if(!at){corpo=`<div class="sbox warn"><b>${s&&s.suspenso?'Sua carteirinha está suspensa. Fale com a Falange pelo WhatsApp.':s?'Seu plano venceu em '+fmtD(s.validade)+'.':'Você ainda não é sócio.'}</b> Assine um plano para liberar a carteirinha digital e os descontos.</div>${planosHTML(u)}`}
+ if(!at){corpo=`<div class="sbox warn"><b>${s&&s.suspenso?'Sua carteirinha está suspensa. Fale com a Falange pelo WhatsApp.':s?'Seu plano venceu em '+fmtD(s.validade)+'.':'Você ainda não é sócio.'}</b>${s&&s.suspenso?'':' Assine um plano para liberar a carteirinha digital e os descontos.'}</div>${planosHTML(u)}`}
  else if(secao==='inicio')corpo=`<div class="scard-wrap"><button class="scard" id="scard" aria-label="Virar carteirinha">
    <div class="sface front"><div class="sct"><img src="https://cdn.shopify.com/s/files/1/0571/7753/8647/files/Design-sem-nome-2023-05-03T120930.222.png?width=120" alt=""><div><b>Falange Tricolor</b><small>Sócio-torcedor · desde 1990</small></div><span class="sst">Ativo</span></div>
     <div class="scm"><div class="sph">${u.foto?`<img src="${u.foto}" alt="">`:`<span>${esc(u.nome[0]||'F')}</span>`}</div><div><div class="snm">${esc(u.nome)}</div><div class="sdt"><span>Nº ${esc(s.num)}</span><span>${esc(s.nome)}</span></div></div></div>
