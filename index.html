@@ -218,6 +218,20 @@ header{background:rgba(7,7,8,.82);backdrop-filter:blur(14px) saturate(1.4)}
 .plan.sub .pv{font-size:34px;margin:4px 0 0}.plan.sub .btn{width:auto;margin:0}
 
 /* história */
+.tl{margin-top:clamp(70px,9vw,120px)}
+.tlh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.tlh .big em{font-style:normal;color:var(--red2)}
+.tlnav{display:flex;gap:10px}.tlnav button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#fff;font-size:20px;cursor:pointer;transition:.2s}.tlnav button:hover{background:var(--red);border-color:var(--red)}
+.tlr{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(24px,calc((100vw - 1240px)/2)) 24px;scroll-padding:0 max(24px,calc((100vw - 1240px)/2));scrollbar-width:none;overscroll-behavior-x:contain}
+.tlr::-webkit-scrollbar{display:none}
+.tc{flex:0 0 300px;scroll-snap-align:start;background:linear-gradient(170deg,#1a1a1e,#0f0f12);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:26px 24px 24px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.tc::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--red),transparent)}
+.tc .ty{display:block;font:400 54px/1 Anton,Impact,sans-serif;color:transparent;-webkit-text-stroke:1.4px var(--red2);letter-spacing:.01em}
+.tc h3{font:700 23px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:14px 0 10px}
+.tc p{margin:0;color:#b9b9c1;font-size:14.5px;line-height:1.55;max-width:none}
+.tc.fal{background:linear-gradient(160deg,#c00500,#5a0200);border-color:transparent}.tc.fal .ty{-webkit-text-stroke:0;color:var(--gold)}.tc.fal p{color:#ffe1dc}.tc.fal::before{display:none}
+.tc.ph{flex-basis:380px;padding:0}.tc.ph img{width:100%;height:210px;object-fit:cover;display:block}.tc.ph>div{padding:20px 24px 24px}.tc.ph .ty{font-size:44px}
+@media(max-width:900px){.tlh{align-items:flex-start;flex-direction:column}.tlnav{display:none}.tc{flex-basis:78vw}.tc.ph{flex-basis:84vw}.tlr{padding:6px 20px 20px;scroll-padding:0 20px}}
 .hist .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center}
 .photo{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:5/4;background:var(--card)}
 .photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3) contrast(1.1)}
@@ -626,6 +640,23 @@ body.v-loja .view{display:block}
     <a class="link" href="#loja">Vista a Falange →</a>
    </div>
   </div>
+  <div class="tl">
+   <div class="wrap tlh rv"><div><p class="lbl">Histórias do Tricolor</p><h2 class="big">Glórias que a gente <em>viveu junto</em></h2></div>
+    <div class="tlnav"><button type="button" data-tl="-1" aria-label="Voltar">←</button><button type="button" data-tl="1" aria-label="Avançar">→</button></div></div>
+   <div class="tlr" id="tlr">
+    <article class="tc"><b class="ty">1930</b><h3>Nasce o São Paulo</h3><p>Em 25 de janeiro de 1930 é fundado o São Paulo Futebol Clube, que logo vira o Clube da Fé e uma das maiores torcidas do Brasil.</p></article>
+    <article class="tc"><b class="ty">1960</b><h3>A casa tricolor</h3><p>O Morumbi é inaugurado e se torna o maior estádio particular do país. É ali que a Falange canta até hoje.</p></article>
+    <article class="tc"><b class="ty">1977</b><h3>O primeiro Brasileiro</h3><p>Na final contra o Atlético-MG, no Mineirão, o título vem nos pênaltis: o São Paulo é campeão brasileiro pela primeira vez.</p></article>
+    <article class="tc fal"><b class="ty">1990</b><h3>Nasce a Falange</h3><p>Um grupo de torcedores funda a Torcida Falange Tricolor, para acompanhar o São Paulo nas arquibancadas, nas caravanas e nas ruas.</p></article>
+    <article class="tc ph"><img loading="lazy" src="fotos/titulos/titulo-2.webp" alt=""><div><b class="ty">1992</b><h3>A América e o mundo</h3><p>Com Telê Santana no comando, Libertadores contra o Newell's nos pênaltis no Morumbi e, em Tóquio, 2 a 1 no Barcelona com dois gols de Raí.</p></div></article>
+    <article class="tc"><b class="ty">1993</b><h3>O bi com calcanhar</h3><p>Bi da Libertadores contra a Universidad Católica e bi mundial: 3 a 2 no Milan, com o gol de calcanhar de Müller no fim do jogo.</p></article>
+    <article class="tc ph"><img loading="lazy" src="fotos/titulos/titulo-1.webp?v=2" alt=""><div><b class="ty">2005</b><h3>Tri do mundo</h3><p>4 a 0 no Atlético-PR no Morumbi pelo tri da Libertadores e, no Japão, 1 a 0 no Liverpool com gol de Mineiro e Rogério Ceni gigante.</p></div></article>
+    <article class="tc ph"><img loading="lazy" src="fotos/titulos/titulo-3.webp?v=2" alt=""><div><b class="ty">2006 · 07 · 08</b><h3>Tri seguido e hexa</h3><p>O São Paulo é o primeiro clube tricampeão brasileiro em sequência e chega ao hexa, recorde naquela época.</p></div></article>
+    <article class="tc"><b class="ty">2012</b><h3>Sul-Americana</h3><p>Contra o Tigre, no Morumbi, o Tricolor conquista a Copa Sul-Americana e completa a coleção de títulos internacionais da Conmebol.</p></article>
+    <article class="tc"><b class="ty">2023</b><h3>Copa do Brasil</h3><p>Diante do Flamengo, com o Morumbi lotado, chega o título inédito da Copa do Brasil. A festa da torcida ficou na história.</p></article>
+    <article class="tc"><b class="ty">2024</b><h3>Supercopa do Brasil</h3><p>Nos pênaltis contra o Palmeiras, mais uma taça para a galeria e a Falange cantando junto, como sempre.</p></article>
+   </div>
+  </div>
  </section>
 
  <section class="sec faq" id="duvidas" style="padding-top:0">
@@ -961,6 +992,8 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 $('#nf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ne').value.trim(),o=$('#nm');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){o.textContent='Digite um e-mail válido.';return}
  o.textContent='Inscrição feita! Você vai receber as novidades da Falange.';e.target.reset()});
+/* linha do tempo: setas */
+{const r=document.getElementById('tlr');document.querySelectorAll('[data-tl]').forEach(b=>b.addEventListener('click',()=>r.scrollBy({left:+b.dataset.tl*Math.min(r.clientWidth*.8,700),behavior:'smooth'})))}
 /* acesso discreto ao painel: 5 toques seguidos no escudo do rodapé */
 {let n=0,tm=0;const lg=$('#ftLogo');if(lg)lg.addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,1500);if(n>=5){n=0;location.href='painel/'}})}
 /* ================= LOJA PRÓPRIA: produto, carrinho, checkout ================= */
