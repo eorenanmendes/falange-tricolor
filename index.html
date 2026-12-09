@@ -105,16 +105,17 @@ header.sh{top:0;background:rgba(7,7,8,.82);backdrop-filter:blur(14px) saturate(1
 @keyframes wheel{to{transform:translateY(12px);opacity:0}}
 @media(max-width:900px){
  .seq{height:460vh}
- .pin{--top:76px;--cw:calc((100vw - 32px - 24px)/4)}
- .cards{left:16px;right:16px;width:auto;top:var(--top);translate:none;gap:8px}
- .card2{aspect-ratio:1;border-radius:10px}
- .cap,.cap.r{left:16px;right:16px;width:auto;top:calc(var(--top) + var(--cw) + 18px);bottom:auto;text-align:left}
+ .pin{--top:76px;--capH:clamp(180px,27svh,220px)}
+ .cards{left:14px;right:14px;width:auto;top:calc(var(--top) + var(--capH));bottom:34px;translate:none;gap:10px;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+ .card2{aspect-ratio:auto;height:100%;border-radius:14px}
+ .cap,.cap.r{left:16px;right:16px;width:auto;top:calc(var(--top) + 6px);bottom:auto;text-align:left}
  .cap.r .k,.cap.r .yrs,.cap.r .cta{justify-content:flex-start}
  .cap h1,.cap h2{font-size:clamp(34px,10.5vw,52px)}
  .cap p{font-size:15px;margin-top:8px}.cap .yrs{margin-top:10px}.cap .yrs span{font-size:13px;padding:3px 9px}
  .cap .cta{margin-top:14px}.cap .cta .btn{flex:1;padding:0 12px;min-height:46px;font-size:14px}
- .pin{--MH:calc(100svh - var(--top) - var(--cw) - 250px)}
- .masc3{height:clamp(220px,var(--MH),62vh);bottom:26px}
+ .masc3{height:min(42svh,330px);bottom:22px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.55))}
+ body.inhero .wa{opacity:0;pointer-events:none;transform:scale(.6)}
+ .wa{transition:opacity .3s,transform .3s}
  .hint{display:none}
  .hud{bottom:10px}
  .cap .cta .btn{letter-spacing:.04em;font-size:13.5px;white-space:nowrap}
@@ -850,6 +851,8 @@ const tot=()=>sec.offsetHeight-innerHeight;
 const goStage=i=>scrollTo({top:sec.offsetTop+tot()*((i+.5)/S)*.92,behavior:'smooth'});
 sec.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goStage(+b.dataset.go)});
 const masc=$('#masc3'),fade=$('#fade'),hint=$('#hint');
+{const pin=document.querySelector('#hero .pin'),fit=()=>{if(innerWidth>=900){pin.style.removeProperty('--capH');return}const m=Math.max(...caps.map(c=>c.offsetHeight));pin.style.setProperty('--capH',(m+28)+'px')};fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)}
+{const hz=()=>{const h=$('#hero');document.body.classList.toggle('inhero',!!h&&h.getBoundingClientRect().bottom>innerHeight*.6&&!document.body.classList.contains('v-loja'))};addEventListener('scroll',hz,{passive:true});addEventListener('hashchange',()=>setTimeout(hz,50));hz()}
 let raf=0;
 function frame(){raf=0;
  const r=sec.getBoundingClientRect(),p=clamp(-r.top/tot()),q=clamp(p/.92);
