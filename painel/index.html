@@ -103,7 +103,7 @@ button,input,select,textarea{font:inherit;color:inherit}a{color:inherit}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:16px}
 .kpi{position:relative;border-radius:22px;padding:18px 20px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--rim),var(--shadow);min-width:0}
 .kpi small{color:var(--mut);font-weight:650;font-size:12.5px;display:block}.kpi b{display:block;font-size:26px;font-weight:650;letter-spacing:-.025em;line-height:1.15;margin-top:6px;white-space:nowrap}
-.kpi span{font-size:12.5px;color:var(--faint)}.kpi.hl{background:var(--pill);color:var(--onpill);box-shadow:none}.kpi.hl small,.kpi.hl span{color:inherit;opacity:.75}
+.kpi span{font-size:12.5px;color:var(--faint)}.kpi .row b{display:inline;font-size:15px;margin:0;letter-spacing:0}.kpi .row span{font-size:13px}.kpi.hl{background:var(--pill);color:var(--onpill);box-shadow:none}.kpi.hl small,.kpi.hl span{color:inherit;opacity:.75}
 /* blocos do resumo */
 .dgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}
@@ -235,7 +235,7 @@ button,input,select,textarea{font:inherit;color:inherit}a{color:inherit}
 .tog{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:650}.tog input{width:18px;height:18px;accent-color:var(--red)}
 .mcard{background:linear-gradient(135deg,#c00500,#5a0200);color:#fff;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;margin-bottom:6px}
 .mcard .av{width:64px;height:64px;font-size:24px;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
-.mcard b{font-size:20px;font-weight:750;display:block}.mcard small{opacity:.85}
+.mcard b{font-size:20px;font-weight:750;display:block}.mcard small{opacity:.85}.mcard .pill{background:#fff!important;color:#141414}.mcard .pill.bad{background:#141414!important;color:#fff}
 .step{position:relative;display:grid;grid-template-columns:repeat(5,1fr);list-style:none;margin:16px 0 4px;padding:0}
 .step::before{content:"";position:absolute;left:10%;right:10%;top:13px;height:3px;border-radius:9px;background:var(--well)}
 .step .ln{position:absolute;left:10%;top:13px;height:3px;border-radius:9px;background:var(--red);transform-origin:left;transition:transform .8s cubic-bezier(.16,1,.3,1)}
@@ -287,7 +287,24 @@ button,input,select,textarea{font:inherit;color:inherit}a{color:inherit}
  .perfw{display:flex!important}
  .top h1{font-size:28px}.brand small{display:none}.ini{display:none}
  .rev{height:210px}
- .tbl td,.tbl th{padding:10px 11px}.tbl td{font-size:13px}.tbl td small{white-space:nowrap}
+ .tw{background:none;box-shadow:none;overflow:visible}
+ .tbl:not(.ftbl) thead{display:none}
+ .tbl:not(.ftbl) tbody{display:grid;gap:10px}
+ .tbl:not(.ftbl) tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--rim),var(--shadow)}
+ .tbl:not(.ftbl) td{display:block;padding:0;border:0;background:none!important;min-width:0}
+ .tbl:not(.ftbl) td.hm{display:none}
+ .tbl:not(.ftbl) td:nth-child(even){text-align:right}
+ .tp td:nth-child(2){order:1;text-align:left!important;font-weight:700}.tp td:nth-child(5){order:2}.tp td:nth-child(1){order:3;font-weight:500}.tp td:nth-child(1) b{font-weight:600;color:var(--mut)}.tp td:nth-child(6){order:4}
+ .tpr td:nth-child(1){grid-column:span 2}.tpr td:nth-child(3){text-align:left!important}.tpr td:nth-child(4){text-align:right}.tpr td:nth-child(5){display:none}
+ .tso td:nth-child(1){order:1}.tso td:nth-child(5){order:2;text-align:right}.tso td:nth-child(2){order:3;text-align:left!important;color:var(--mut);font-size:12.5px;padding-left:46px}
+ .tus td:nth-child(4){grid-column:span 2;text-align:left!important}.tus td:nth-child(4):empty{display:none}
+ .tbl small{white-space:normal}
+ .kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:14px 16px}.kpi b{font-size:22px}
+ .chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-radius:999px;max-width:100%}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+ .top{margin-bottom:16px}.top .acts{width:100%}.top .acts .btn{flex:1}
+ .tools input{max-width:none}
+ .kpis.evs{grid-template-columns:1fr}
+ .scan .cam{aspect-ratio:1}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 @media print{body>*:not(#print){display:none!important}#print{display:block!important}}
@@ -603,7 +620,7 @@ function resumo(m){
  m.querySelectorAll('[data-esc]').forEach(b=>b.onclick=()=>{escopo=b.dataset.esc;resumo(m)});
  m.querySelectorAll('[data-ano]').forEach(b=>b.onclick=()=>{anoSel=b.dataset.ano;resumo(m)});
  const dn=$('#dnt'),foco=i=>{dn.classList.toggle('fo',i>=0);dn.querySelectorAll('[data-pt]').forEach(e=>e.classList.toggle('on',+e.dataset.pt===i));const k=i<0?0:i;if(D.parts[k]){$('#dpc').textContent=Math.round(D.parts[k][1]/D.tot*100)+'%';$('#dnm').textContent=D.parts[k][0]}};
- dn.querySelectorAll('[data-pt]').forEach(e=>{e.onpointerenter=()=>foco(+e.dataset.pt);e.onpointerleave=()=>foco(-1);e.onfocus=()=>foco(+e.dataset.pt);e.onblur=()=>foco(-1)});
+ dn.querySelectorAll('[data-pt]').forEach(e=>{e.onpointerenter=ev=>{if(ev.pointerType==='mouse')foco(+e.dataset.pt)};e.onpointerleave=()=>foco(-1);e.onclick=()=>foco(dn.querySelector('.on')===e||!dn.classList.contains('fo')?(dn.classList.contains('fo')&&e.classList.contains('on')?-1:+e.dataset.pt):+e.dataset.pt);e.onfocus=()=>foco(+e.dataset.pt);e.onblur=()=>foco(-1)});
  const ex=m.querySelector('[data-exemplo]');if(ex)ex.onclick=async()=>{await gerarExemplo();montar()};
 }
 function desenhaRev(D){
@@ -639,7 +656,7 @@ function telaPedidos(m){
  m.innerHTML=topo('Pedidos','Pedidos da loja e dos planos de sócio. Clique para ver, mudar o status e lançar o rastreio.',`<button class="btn" data-csv>Exportar planilha</button>`)+
  `<div class="chips">${['Todos',...STATUS].map(s=>`<button aria-pressed="${fPed.st===s}" data-st="${s}">${s}<em>${s==='Todos'?all.length:cnt(s)}</em></button>`).join('')}</div>
  <div class="tools"><input id="qp" placeholder="Buscar por número, cliente, CPF ou rastreio" value="${esc(fPed.q)}"></div>
- <div class="tw"><table class="tbl"><thead><tr><th>Pedido</th><th>Cliente</th><th class="hm">Itens</th><th class="hm">Entrega</th><th class="n">Total</th><th>Status</th></tr></thead><tbody>
+ <div class="tw"><table class="tbl tp"><thead><tr><th>Pedido</th><th>Cliente</th><th class="hm">Itens</th><th class="hm">Entrega</th><th class="n">Total</th><th>Status</th></tr></thead><tbody>
  ${L.map(o=>`<tr data-ped="${esc(o.num)}"><td><b>${esc(o.num)}</b><small>${fmtDH(o.data)}</small></td><td>${esc(o.cliente.nome)}<small>${esc(o.cliente.tel)}</small></td><td class="hm">${o.itens.reduce((s,i)=>s+i.q,0)} item(ns)<small>${esc(o.itens.map(i=>i.n).join(', ').slice(0,46))}${o.itens.map(i=>i.n).join(', ').length>46?'…':''}</small></td><td class="hm">${esc(o.entrega.cidade)}/${esc(o.entrega.uf)}<small>${o.rastreio?'📦 '+esc(o.rastreio):esc(o.regiao)}</small></td><td class="n"><b>${brl(o.total)}</b></td><td><span class="pill ${stCls[stNorm(o.status)]}">${stNorm(o.status)}</span></td></tr>`).join('')}
  </tbody></table></div>${L.length?'':`<p class="empty">${all.length?'Nenhum pedido com esse filtro.':'Nenhum pedido ainda. Faça uma compra na loja ou carregue dados de exemplo em Configurações.'}</p>`}${demoAviso}`;
  m.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{fPed.st=b.dataset.st;telaPedidos(m)});
@@ -681,7 +698,7 @@ function telaProdutos(m){
  m.innerHTML=topo('Produtos','Preços, promoções, estoque por tamanho e o que aparece na loja.',`<button class="btn red" data-novo>+ Novo produto</button>`)+
  `<div class="chips">${['Todos',...CATS].map(c=>`<button aria-pressed="${fProd.c===c}" data-c="${c}">${nomeCat(c)}<em>${c==='Todos'?all.length:all.filter(p=>p.c===c).length}</em></button>`).join('')}</div>
  <div class="tools"><input id="qpr" placeholder="Buscar produto" value="${esc(fProd.q)}"><select id="fv"><option value="todos">Todos</option><option value="promo">Em promoção</option><option value="parc">Algum tamanho esgotado</option><option value="esg">Esgotados</option><option value="oc">Ocultos da loja</option></select></div>
- <div class="tw"><table class="tbl"><thead><tr><th>Produto</th><th class="hm">Categoria</th><th class="n">Preço</th><th>Estoque</th><th>Loja</th></tr></thead><tbody>
+ <div class="tw"><table class="tbl tpr"><thead><tr><th>Produto</th><th class="hm">Categoria</th><th class="n">Preço</th><th>Estoque</th><th>Loja</th></tr></thead><tbody>
  ${L.map(p=>`<tr data-pr="${esc(p.h)}"><td><div class="who">${p.f?`<img class="th" src="${img(p.f,120)}" alt="" loading="lazy">`:'<span class="th"></span>'}<div>${esc(p.n)}${p.novo?' <span class="pill blue">novo</span>':''}<small>${p.sizes.map(z=>z.ok?z.n:`<s>${z.n}</s>`).join(' ')||'Tamanho único'}</small></div></div></td><td class="hm">${nomeCat(p.c)}</td><td class="n"><b>${brl(p.pr)}</b>${p.old>p.pr?`<small><s>${brl(p.old)}</s> · ${Math.round((1-p.pr/p.old)*100)}% off</small>`:''}</td><td>${esgotado(p)?'<span class="pill bad">Esgotado</span>':parcial(p)?'<span class="pill warn">Parcial</span>':'<span class="pill ok">Disponível</span>'}</td><td>${p.oculto?'<span class="pill">Oculto</span>':'<span class="pill ok">Visível</span>'}</td></tr>`).join('')}
  </tbody></table></div>${L.length?'':'<p class="empty">Nenhum produto com esse filtro.</p>'}
  <p class="note" style="margin-top:14px">As mudanças aparecem na loja ao recarregar a página. <button class="btn sm" data-reset style="margin-left:6px">Desfazer todas as alterações de produtos</button></p>${demoAviso}`;
@@ -732,7 +749,7 @@ function telaSocios(m){
  `<div class="kpis"><div class="kpi hl"><small>Ativos</small><b>${cnt('ativo')+cnt('vence')}</b></div><div class="kpi"><small>Vencendo (30 dias)</small><b>${cnt('vence')}</b></div><div class="kpi"><small>Vencidos</small><b>${cnt('venc')}</b></div><div class="kpi"><small>Receita anual estimada</small><b>${brl(cs.filter(ativo).reduce((s,u)=>{const p=pl[u.socio.plano];return s+(p?p.pr*12/p.meses:0)},0))}</b></div></div>
  <div class="chips">${grupos.map(([k,n])=>`<button aria-pressed="${fSoc.k===k}" data-k="${k}">${n}<em>${cnt(k)}</em></button>`).join('')}</div>
  <div class="tools"><input id="qs" placeholder="Buscar por nome, nº de sócio, CPF, e-mail ou celular" value="${esc(fSoc.q)}"></div>
- <div class="tw"><table class="tbl"><thead><tr><th>Sócio</th><th>Nº</th><th class="hm">Plano</th><th class="hm">Validade</th><th>Situação</th></tr></thead><tbody>
+ <div class="tw"><table class="tbl tso"><thead><tr><th>Sócio</th><th>Nº</th><th class="hm">Plano</th><th class="hm">Validade</th><th>Situação</th></tr></thead><tbody>
  ${L.map(u=>{const s=sitSocio(u);return `<tr data-soc="${esc(u.email)}"><td><div class="who">${avatar(u)}<div>${esc(u.nome)}<small>${esc(u.tel)} · ${esc(u.sede||'')}</small></div></div></td><td><b>${u.socio?esc(u.socio.num):'—'}</b></td><td class="hm">${u.socio?esc(u.socio.nome):'—'}${u.socio&&u.socio.regata?`<small>Regata ${esc(u.socio.regata)}</small>`:''}</td><td class="hm">${u.socio?fmtD(u.socio.validade):'—'}</td><td><span class="pill ${s.c}">${s.t}</span></td></tr>`}).join('')}
  </tbody></table></div>${L.length?'':`<p class="empty">${cs.length?'Nenhum sócio com esse filtro.':'Nenhum torcedor cadastrado ainda. Crie uma conta na área do sócio do site, cadastre aqui ou carregue dados de exemplo em Configurações.'}</p>`}${demoAviso}`;
  m.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{fSoc.k=b.dataset.k;telaSocios(m)});
@@ -833,7 +850,7 @@ function telaEventos(m){
  const ev=eventos();
  m.innerHTML=topo('Caravanas e eventos','O que você cadastrar aqui aparece na área do sócio para reservar vaga.',`<button class="btn red" data-novo>+ Novo evento</button>`)+
  (store.get('falangeEventos',null)?'':`<div class="demo" style="margin:0 0 14px"><span class="ic">!</span><span>Esses são os eventos de exemplo que aparecem no site. Edite, exclua ou crie os eventos reais da Falange.</span></div>`)+
- `<div class="kpis">${ev.map(e=>{const r=reservasDe(e.id).length;return `<div class="kpi" style="cursor:pointer" data-ev="${esc(e.id)}"><small>${esc(e.tipo)} · ${esc(e.quando)}</small><b style="font:700 22px/1.15 'Barlow Condensed';text-transform:uppercase;margin:8px 0">${esc(e.titulo)}</b><span>${esc(e.onde)}</span>
+ `<div class="kpis evs">${ev.map(e=>{const r=reservasDe(e.id).length;return `<div class="kpi" style="cursor:pointer" data-ev="${esc(e.id)}"><small>${esc(e.tipo)} · ${esc(e.quando)}</small><b style="font-size:19px;line-height:1.2;white-space:normal;letter-spacing:-.01em;margin:8px 0">${esc(e.titulo)}</b><span>${esc(e.onde)}</span>
   <div class="row" style="margin-top:8px"><span class="note">Sócio / não sócio</span><b>${e.socio?brl(e.socio):'Grátis'} / ${e.normal?brl(e.normal):'Grátis'}</b></div>
   <div class="row"><span class="note">Reservas</span><b>${r} de ${e.vagas}</b></div><div style="height:6px;background:var(--p3);border-radius:9px;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,r/e.vagas*100)}%;background:var(--red)"></i></div></div>`}).join('')||'<p class="empty">Nenhum evento cadastrado.</p>'}</div>${demoAviso}`;
  m.querySelector('[data-novo]').onclick=()=>editarEvento(null);
@@ -884,7 +901,7 @@ function telaConfig(m){
 async function telaUsuarios(m){
  const a=await admins();
  m.innerHTML=topo('Usuários do painel','Quem da diretoria pode entrar no painel e o que cada um vê.',`<button class="btn red" data-novo>+ Novo usuário</button>`)+
- `<div class="tw"><table class="tbl"><thead><tr><th>Nome</th><th class="hm">E-mail</th><th>Perfil</th><th></th></tr></thead><tbody>${a.map(x=>`<tr style="cursor:default"><td>${esc(x.nome)}${x.email===eu.email?' <span class="pill blue">você</span>':''}<small class="hm2" style="display:none">${esc(x.email)}</small></td><td class="hm">${esc(x.email)}</td><td><span class="pill">${esc(PERFIS[x.perfil].nome)}</span></td><td class="n">${x.email===eu.email?'':`<button class="btn sm dg" data-rm="${esc(x.email)}">Remover</button>`}</td></tr>`).join('')}</tbody></table></div>
+ `<div class="tw"><table class="tbl tus"><thead><tr><th>Nome</th><th class="hm">E-mail</th><th>Perfil</th><th></th></tr></thead><tbody>${a.map(x=>`<tr style="cursor:default"><td>${esc(x.nome)}${x.email===eu.email?' <span class="pill blue">você</span>':''}<small class="hm2" style="display:none">${esc(x.email)}</small></td><td class="hm">${esc(x.email)}</td><td><span class="pill">${esc(PERFIS[x.perfil].nome)}</span></td><td class="n">${x.email===eu.email?'':`<button class="btn sm dg" data-rm="${esc(x.email)}">Remover</button>`}</td></tr>`).join('')}</tbody></table></div>
  <div class="box" style="margin-top:14px"><h2>Perfis</h2><div class="list"><div class="it"><b style="font-weight:600">Acesso total</b><span>Tudo, inclusive configurações e usuários</span></div><div class="it"><b style="font-weight:600">Expedição</b><span>Pedidos e produtos (separar, enviar, rastreio, estoque)</span></div><div class="it"><b style="font-weight:600">Portaria</b><span>Leitor da carteirinha e consulta de sócios</span></div></div></div>${demoAviso}`;
  m.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{if(!confirm('Remover o acesso de '+b.dataset.rm+'?'))return;store.set('falangeAdmins',(await admins()).filter(x=>x.email!==b.dataset.rm));telaUsuarios(m)});
  m.querySelector('[data-novo]').onclick=()=>{modal(cab('Novo usuário')+`<div class="f"><label for="un">Nome</label><input id="un"></div><div class="f"><label for="ue">E-mail</label><input id="ue" type="email"></div><div class="f"><label for="us">Senha inicial (mín. 8)</label><input id="us" type="text"></div><div class="f"><label for="up">Perfil</label><select id="up">${Object.entries(PERFIS).map(([k,p])=>`<option value="${k}">${p.nome}</option>`).join('')}</select></div><div class="er" id="uer"></div><button class="btn red" id="usv">Criar acesso</button>`);
