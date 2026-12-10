@@ -837,10 +837,12 @@ const img=(f,w)=>/^(data:|https?:)/.test(f)?f:CDN+encodeURI(f)+'?width='+w;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* alterações feitas no painel da Falange (hoje no navegador; com o Supabase vira a tabela "produtos") */
 const ADM=(()=>{try{return JSON.parse(localStorage.getItem('falangeProdutosAdmin')||'{}')}catch(e){return{}}})();
+/* estoque controlado pelo painel (falangeEstoque). Sem registro do produto, a loja não limita a quantidade. */
+const EST=(()=>{try{return JSON.parse(localStorage.getItem('falangeEstoque')||'{}')}catch(e){return{}}})();
 const P=[...(ADM.novos||[]),...RAW.split('\n').map(l=>{const[n,c,p,o,f,h,s,f2]=l.split('~');return{n,c,pr:+p,old:+o,f,f2,h,sizes:s?s.split('/').map(x=>({n:x.replace('!',''),ok:!x.startsWith('!')})):[]}})]
  .map(b=>({...b,...((ADM.edit||{})[b.h]||{})})).filter(b=>!b.oculto)
- .map((b,i)=>{const pr=+b.pr,old=+b.old>pr?+b.old:0,sizes=b.sizes||[];
- return{i,n:b.n,c:b.c,pr,old,off:old?Math.round((1-pr/old)*100):0,f:b.f,f2:b.f2||'',h:b.h,sizes,mv:MAIS.includes(b.h),out:sizes.length>0&&sizes.every(z=>!z.ok)};
+ .map((b,i)=>{const pr=+b.pr,old=+b.old>pr?+b.old:0,it=(EST.itens||{})[b.h],sizes=(b.sizes||[]).map(z=>it?{...z,q:+(it[z.n]||0),ok:+(it[z.n]||0)>0}:z),qU=it&&!(b.sizes||[]).length?+(it.U||0):null;
+ return{i,n:b.n,c:b.c,pr,old,off:old?Math.round((1-pr/old)*100):0,f:b.f,f2:b.f2||'',h:b.h,sizes,mv:MAIS.includes(b.h),qU,out:sizes.length>0?sizes.every(z=>!z.ok):qU!=null&&qU<=0};
 });
 const byId=Object.fromEntries(P.map(p=>[p.i,p]));
 const count=c=>P.filter(p=>p.c===c).length;
@@ -1034,7 +1036,8 @@ const desconto=()=>{const p=descPct();return p?Math.round(cart.filter(it=>!byH[i
 const liquido=()=>subtotal()-desconto();
 const descRow=()=>{const d=desconto();return d?`<div class="row" style="color:#7fe08f"><span>Desconto sócio (${descPct()}%)</span><b style="color:#7fe08f">− ${brl(d)}</b></div>`:''};
 const nItens=()=>cart.reduce((s,it)=>s+it.q,0);
-function addCart(h,size,q=1){const k=cart.find(it=>it.h===h&&it.s===(size||''));if(k)k.q=Math.min(10,k.q+q);else cart.push({h,s:size||'',q});saveCart();toast('Adicionado ao carrinho');}
+const limite=(h,s)=>{const it=(EST.itens||{})[h];if(!it)return 10;return Math.min(10,+(it[s||'U']||0))};
+function addCart(h,size,q=1){const lim=limite(h,size),k=cart.find(it=>it.h===h&&it.s===(size||'')),tem=k?k.q:0;if(tem>=lim){toast(lim?`Só temos ${lim} em estoque`:'Esgotado');return false}const n=Math.min(lim-tem,q);if(k)k.q+=n;else cart.push({h,s:size||'',q:n});saveCart();toast(n<q?`Adicionamos ${n}: é o que temos em estoque`:'Adicionado ao carrinho');return true}
 const thumb=p=>p.f?img(p.f,200):'https://cdn.shopify.com/s/files/1/0571/7753/8647/files/Design-sem-nome-2023-05-03T120930.222.png?width=200';
 let tT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2200)}
 function updCount(){document.querySelectorAll('.cnt').forEach(e=>e.textContent=nItens()||'')}
@@ -1051,7 +1054,7 @@ const closeCart=()=>{cartEl.classList.remove('on');lock(false)};
 cartEl.addEventListener('click',e=>{
  const b=e.target.closest('[data-dq],[data-iq],[data-rm],[data-cx]');if(!b)return;
  if(b.dataset.dq!==undefined){const it=cart[+b.dataset.dq];it.q--;if(it.q<1)cart.splice(+b.dataset.dq,1);saveCart()}
- else if(b.dataset.iq!==undefined){const it=cart[+b.dataset.iq];it.q=Math.min(10,it.q+1);saveCart()}
+ else if(b.dataset.iq!==undefined){const it=cart[+b.dataset.iq],lim=limite(it.h,it.s);if(it.q>=lim){toast(`Só temos ${lim} em estoque`);return}it.q++;saveCart()}
  else if(b.dataset.rm!==undefined){cart.splice(+b.dataset.rm,1);saveCart()}
  else closeCart();
 });
@@ -1099,11 +1102,12 @@ function pageProduto(hd){
  </div>
  ${rel.length?`<div class="rel"><p class="lbl">Você também vai curtir</p><h2 class="big" style="font-size:clamp(32px,4vw,52px);margin-bottom:24px">Mais ${esc(nomeCat(p.c))}</h2><div class="grid">${rel.map(card).join('')}</div></div>`:''}`;
  vIn.querySelectorAll('[data-pic]').forEach(b=>b.onclick=()=>{$('#pimg').src=img(pics[+b.dataset.pic],1000);vIn.querySelectorAll('[data-pic]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- const sz=$('#psz');if(sz)sz.onclick=e=>{const b=e.target.closest('.sz');if(!b||b.disabled)return;sel=b.dataset.sz;sz.querySelectorAll('.sz').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pmsg').textContent=''};
- $('#qm').onclick=()=>{q=Math.max(1,q-1);$('#qv').textContent=q};$('#qp').onclick=()=>{q=Math.min(10,q+1);$('#qv').textContent=q};
+ const ult=()=>{const l=limite(p.h,sel);if(l<=3&&l>0&&(!p.sizes.length||sel))$('#pmsg').innerHTML=`<span style="color:var(--red2)">Últimas ${l} unidade${l>1?'s':''}${sel?' no tamanho '+esc(sel):''}!</span>`;else $('#pmsg').textContent='';if(q>l&&l>0){q=l;$('#qv').textContent=q}};
+ const sz=$('#psz');if(sz)sz.onclick=e=>{const b=e.target.closest('.sz');if(!b||b.disabled)return;sel=b.dataset.sz;sz.querySelectorAll('.sz').forEach(x=>x.setAttribute('aria-pressed',x===b));ult()};if(!p.sizes.length)ult();
+ $('#qm').onclick=()=>{q=Math.max(1,q-1);$('#qv').textContent=q};$('#qp').onclick=()=>{const l=(!p.sizes.length||sel)?limite(p.h,sel):10;if(q>=l){$('#pmsg').innerHTML=`<span style="color:var(--red2)">Só temos ${l} em estoque.</span>`;return}q++;$('#qv').textContent=q};
  const ok=()=>{if(p.sizes.length&&!sel){$('#pmsg').textContent='Escolha um tamanho.';return false}return true};
- $('#padd').onclick=()=>{if(!ok())return;addCart(p.h,sel,q);openCart()};
- $('#pbuy').onclick=()=>{if(!ok())return;addCart(p.h,sel,q);location.hash='checkout'};
+ $('#padd').onclick=()=>{if(!ok())return;if(addCart(p.h,sel,q))openCart()};
+ $('#pbuy').onclick=()=>{if(!ok())return;if(addCart(p.h,sel,q)!==false||cart.some(it=>it.h===p.h&&it.s===(sel||'')))location.hash='checkout'};
  $('#pcep').oninput=e=>{let v=onlyD(e.target.value).slice(0,8);e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v};
  $('#pship').onsubmit=e=>{e.preventDefault();const uf=ufDoCep($('#pcep').value),o=$('#pfr');if(!uf){o.textContent='CEP inválido. Confira os 8 números.';return}
   const f=freteDe(uf,p.pr*q);o.innerHTML=`Entrega para <b>${uf}</b> (${f.nome}): <b>${f.valor?brl(f.valor):'Grátis'}</b> · ${f.prazo}${f.valor?`<br><small>Frete grátis em compras acima de ${brl(FRETE_GRATIS_ACIMA)}</small>`:''}`};
@@ -1181,11 +1185,17 @@ function bindCk(){
 /* pedido: hoje fica salvo no navegador. Com o Supabase, aqui entra o insert na tabela "pedidos"
    e a criação do pagamento no Mercado Pago (o cartão é tokenizado pelo próprio Mercado Pago). */
 function finalizar(pg){
+ const E=(()=>{try{return JSON.parse(localStorage.getItem('falangeEstoque')||'null')}catch(e){return null}})();
+ if(E&&E.itens){const falta=cart.filter(it=>!byH[it.h].socio&&E.itens[it.h]&&(+(E.itens[it.h][it.s||'U']||0))<it.q);
+  if(falta.length){toast('Um item acabou no estoque. Confira o carrinho.');falta.forEach(it=>{it.q=+(E.itens[it.h][it.s||'U']||0)});cart=cart.filter(it=>it.q>0);saveCart();location.hash='loja';openCart();return}}
  const d=ck.d,sub=subtotal(),dsc=desconto(),fr=freteDe(ufDoCep(d.cep),sub-dsc),tot=sub-dsc+fr.valor;
  const num='FT'+Date.now().toString().slice(-7);
  const pedido={num,data:new Date().toISOString(),status:'Aguardando pagamento (demonstração)',itens:cart.map(it=>({h:it.h,n:byH[it.h].n,s:it.s,q:it.q,pr:byH[it.h].pr,socio:!!byH[it.h].socio})),subtotal:sub,desconto:dsc,frete:fr.valor,regiao:fr.nome,prazo:fr.prazo,total:tot,
   cliente:{nome:d.nome,email:d.email,tel:d.tel,cpf:d.cpf},entrega:{cep:d.cep,rua:d.rua,num:d.num,comp:d.comp,bairro:d.bairro,cidade:d.cidade,uf:d.uf},pagamento:{metodo:'Cartão de crédito',...pg}};
  const ps=store.get('falangePedidos',[]);ps.unshift(pedido);store.set('falangePedidos',ps.slice(0,300));
+ if(E&&E.itens){E.mov=E.mov||[];pedido.itens.forEach(i=>{const h=i.socio?(i.h==='socio-anual'&&i.s?'brinde-regata-socio':null):i.h;if(!h||!E.itens[h])return;const k=i.s||'U';E.itens[h][k]=Math.max(0,(+E.itens[h][k]||0)-i.q);
+  E.mov.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),data:pedido.data,h,n:i.socio?'Regata do sócio (brinde do plano anual)':i.n,s:i.s||'',q:-i.q,tipo:i.socio?'brinde':'venda',obs:'Compra no site',por:'Loja',ped:num,saldo:E.itens[h][k]})});
+  store.set('falangeEstoque',E);Object.assign(EST,E)}
  try{window.__socio&&window.__socio.onPedido(pedido)}catch(e){}
  cart=[];saveCart();ck={step:1,d:{nome:d.nome,email:d.email,tel:d.tel,cpf:d.cpf}};store.set('falangeCk',ck);
  location.hash='pedido-'+num;
